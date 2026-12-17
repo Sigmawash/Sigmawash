@@ -1957,6 +1957,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '') || minutes < 480 || minutes > 1200 || minutes % 30 !== 0) return false;
       let seed = 2166136261;
       for (const ch of date) seed = Math.imul(seed ^ ch.charCodeAt(0), 16777619) >>> 0;
+      // Dates at least 14 calendar days away have only four capacity holds.
+      const cutoff = new Date();
+      cutoff.setDate(cutoff.getDate() + 14);
+      if (date >= getLocalDateValue(cutoff)) {
+        const blocked = new Set();
+        let state = seed;
+        while (blocked.size < 4) {
+          state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+          blocked.add(state % 25);
+        }
+        return !blocked.has((minutes - 480) / 30);
+      }
       // Offer one start per hour, varying between :00 and :30.
       const hour = Math.floor(minutes / 60);
       const offset = hour === 20 ? 0 : ((Math.imul(seed ^ hour, 2246822519) >>> 0) % 2) * 30;
