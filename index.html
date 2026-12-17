@@ -9,6 +9,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-5H5BNC8T');</script>
 <!-- End Google Tag Manager -->
+
+  <!-- Event snippet for TechSol - sigmawash.us - BOOK_APPOINTMENT 2119 conversion page
+In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
+<script>
+function gtag_report_conversion(url) {
+  var callback = function () {
+    if (typeof(url) != 'undefined') {
+      window.location = url;
+    }
+  };
+  gtag('event', 'conversion', {
+      'send_to': 'AW-18338441834/8SffCPaCh4sdEOrUuahE',
+      'event_callback': callback
+  });
+  return false;
+}
+</script>
+
   
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -1379,7 +1397,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
               <div class="field full">
                 <div class="actions">
-                  <button type="submit" class="button" id="submitButton" disabled>Book Now</button>
+                  <button type="submit" class="button" id="submitButton" disabled onclick="gtag_report_conversion();">Book Now</button>
                   <div class="status" id="statusMessage"></div>
                 </div>
               </div>
