@@ -13,6 +13,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sigma Wash Booking</title>
+  <link rel="preload" as="image" href="/meet-the-team/IMG_2539-preview.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="/meet-the-team/IMG_2541-preview.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="/meet-the-team/IMG_2544-preview.webp" fetchpriority="high">
   <style>
     :root {
       --bg: #f5f5f7;
@@ -1039,17 +1042,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
           </div>
           <figure class="hero-video" aria-hidden="true">
-            <video src="/IMG_2589.mov" autoplay muted loop playsinline preload="metadata" disablepictureinpicture></video>
+            <video data-src="/IMG_2589.mov" muted loop playsinline preload="none" disablepictureinpicture></video>
           </figure>
           <script>
             (() => {
               const video = document.currentScript.closest('.hero-cinematic').querySelector('video');
               const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+              let imagesReady = false;
               function applyPreference() {
                 if (preference.matches) { video.removeAttribute('autoplay'); video.pause(); }
-                else { video.autoplay = true; video.play().catch(() => {}); }
+                else if (imagesReady) {
+                  if (!video.getAttribute('src')) video.src = video.dataset.src;
+                  video.autoplay = true;
+                  video.play().catch(() => {});
+                }
               }
-              applyPreference();
+              function startAfterImages() {
+                const photos = Array.from(document.querySelectorAll('.team-preview-photo img, .top-logo'));
+                const ready = photos.map(img => img.complete ? Promise.resolve() : new Promise(resolve => {
+                  img.addEventListener('load', resolve, { once: true });
+                  img.addEventListener('error', resolve, { once: true });
+                  if (img.complete) resolve();
+                }));
+                Promise.all(ready).then(() => { imagesReady = true; applyPreference(); });
+              }
+              if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startAfterImages, { once: true });
+              else startAfterImages();
               preference.addEventListener?.('change', applyPreference);
               video.addEventListener('error', () => { video.style.visibility = 'hidden'; });
             })();
@@ -1078,15 +1096,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <h2 id="team-preview-title">Meet Your Team</h2>
           <div class="team-preview-grid">
             <article class="team-preview-member">
-              <div class="team-preview-photo"><img src="/meet-the-team/IMG_2539-preview.webp" alt="Cole" loading="eager" fetchpriority="low" decoding="async"></div>
+              <div class="team-preview-photo"><img src="/meet-the-team/IMG_2539-preview.webp" alt="Cole" loading="eager" fetchpriority="high" decoding="async"></div>
               <h3>Cole</h3><p>Director of Operations</p>
             </article>
             <article class="team-preview-member">
-              <div class="team-preview-photo"><img src="/meet-the-team/IMG_2541-preview.webp" alt="Hailey" loading="eager" fetchpriority="low" decoding="async"></div>
+              <div class="team-preview-photo"><img src="/meet-the-team/IMG_2541-preview.webp" alt="Hailey" loading="eager" fetchpriority="high" decoding="async"></div>
               <h3>Hailey</h3><p>Customer Care Specialist</p>
             </article>
             <article class="team-preview-member">
-              <div class="team-preview-photo"><img src="/meet-the-team/IMG_2544-preview.webp" alt="Maddy" loading="eager" fetchpriority="low" decoding="async"></div>
+              <div class="team-preview-photo"><img src="/meet-the-team/IMG_2544-preview.webp" alt="Maddy" loading="eager" fetchpriority="high" decoding="async"></div>
               <h3>Maddy</h3><p>Team Lead</p>
             </article>
           </div>
