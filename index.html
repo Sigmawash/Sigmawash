@@ -1926,18 +1926,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       const oneHourFromNow = new Date(now.getTime() + 60 * 60 * 1000);
       const oneHourFromNowMinutes = oneHourFromNow.getHours() * 60 + oneHourFromNow.getMinutes();
 
-      return Math.ceil(oneHourFromNowMinutes / 15) * 15;
+      return Math.ceil((oneHourFromNowMinutes + (oneHourFromNow.getSeconds() || oneHourFromNow.getMilliseconds() ? 1 : 0)) / 30) * 30;
     }
 
     // Reserve capacity using a stable, date-based schedule of offered appointments.
     // Blocked slots are not represented as existing customer bookings.
     function isOfferedSlot(date, minutes) {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '') || minutes < 480 || minutes > 1200 || minutes % 15 !== 0) return false;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '') || minutes < 480 || minutes > 1200 || minutes % 30 !== 0) return false;
       let seed = 2166136261;
       for (const ch of date) seed = Math.imul(seed ^ ch.charCodeAt(0), 16777619) >>> 0;
-      // Offer one start per hour, varying between :00, :15, :30 and :45.
+      // Offer one start per hour, varying between :00 and :30.
       const hour = Math.floor(minutes / 60);
-      const offset = hour === 20 ? 0 : ((Math.imul(seed ^ hour, 2246822519) >>> 0) % 4) * 15;
+      const offset = hour === 20 ? 0 : ((Math.imul(seed ^ hour, 2246822519) >>> 0) % 2) * 30;
       return minutes % 60 === offset;
     }
 
@@ -1953,10 +1953,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       const selectedHour = Number(parts[0]);
       const selectedMinute = Number(parts[1]);
       const selectedMinutes = selectedHour * 60 + selectedMinute;
-      const isValidInterval = Number.isInteger(selectedMinute) && selectedMinute % 15 === 0;
+      const isValidInterval = Number.isInteger(selectedMinute) && selectedMinute % 30 === 0;
 
       if (!isValidInterval) {
-        appointmentTime.setCustomValidity('Please choose a time in 15-minute increments only.');
+        appointmentTime.setCustomValidity('Please choose a time in 30-minute increments only.');
         return false;
       }
 
@@ -2167,7 +2167,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     const endMinutes = 20 * 60;    // 8:00 PM
     const minimumAllowedMinutes = getMinimumAllowedMinutesForDate(appointmentDate.value);
 
-    for (let totalMinutes = startMinutes; totalMinutes <= endMinutes; totalMinutes += 15) {
+    for (let totalMinutes = startMinutes; totalMinutes <= endMinutes; totalMinutes += 30) {
       if (minimumAllowedMinutes !== null && totalMinutes < minimumAllowedMinutes) {
         continue;
       }
