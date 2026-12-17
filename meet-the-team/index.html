@@ -2,6 +2,34 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Learn about the people and values behind Sigma Wash."><title>Meet the Team | Sigma Wash</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff;color:#102034;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}a{color:#005ebf}header{background:#e5e7eb;border-bottom:1px solid #dfe6ee;position:relative;display:flex;align-items:center;justify-content:center;min-height:80px;padding:3px 18px}header img{display:block;height:clamp(74px,10vw,94px);width:auto;max-width:55vw;object-fit:contain;transform:scale(1.12)}.back{position:absolute;left:18px;top:50%;transform:translateY(-50%);text-decoration:none;font-weight:650;font-size:.9rem}.wrap{width:min(1120px,100% - 40px);margin:auto}.intro{text-align:center;padding:clamp(56px,9vw,104px) 0 42px}.eyebrow{font-size:.85rem;font-weight:750;color:#006ddd;letter-spacing:.09em;text-transform:uppercase}h1{font-size:clamp(3rem,7vw,5.5rem);line-height:1.04;letter-spacing:-.055em;margin:14px 0 24px}h2{font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.045em;line-height:1.15;margin:0 0 16px}p{margin:0 0 12px}.lead{max-width:740px;margin:auto;color:#536275;font-size:clamp(1rem,2vw,1.25rem)}.hero-media{position:relative;overflow:hidden;border-radius:18px;aspect-ratio: 2.25;background:#102034}.hero-media img,.hero-media video{display:block;width:100%;height:100%;object-fit:cover}.hero-media video:focus-visible{outline:3px solid #006ddd;outline-offset:-4px}.section{padding:clamp(48px,8vw,90px) 0}.center{text-align:center}.team-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 22px;margin-top:38px;text-align:left}.profile{min-width:0}.portrait{aspect-ratio:1;border-radius:14px;background:#eef2f7;display:grid;place-items:center;overflow:hidden}.portrait img{width:100%;height:100%;object-fit:cover}.portrait svg{width:34%;color:#a0afc2}.profile h3{font-size:1.12rem;line-height:1.3;margin:14px 0 4px}.profile p{font-size:.92rem;color:#536275;margin:0}.empty-note{font-size:.95rem;color:#536275;margin-top:16px}.values{background:#f3f7fc}.values-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:36px}.value-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#dcecff;color:#005ebf;font-size:1.5rem;font-weight:750}.value h3{font-size:1.3rem;margin:15px 0 8px}.value p{color:#536275}.cta{background:#102034;color:white;text-align:center;padding:58px 20px}.cta p{color:#dce8f5}.buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:25px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;background:#006ddd;color:white;border-radius:999px;font-weight:650;text-decoration:none}.secondary{background:white;color:#005ebf}footer{padding:26px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.9rem;color:#536275}footer nav{display:flex;gap:16px;flex-wrap:wrap}footer a{text-decoration:none;font-weight:600}a:focus-visible{outline:3px solid #0071e3;outline-offset:4px}@media(max-width:800px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.values-grid{gap:22px}}@media(max-width:600px){.wrap{width:calc(100% - 32px)}.back{font-size:.8rem;left:12px}.hero-media{aspect-ratio:1.4}.values-grid{grid-template-columns:1fr}.team-grid{gap:24px 14px}}
+
+/* About page visual refresh */
+body{background:#fdfcf9;color:#172b3c}
+header{background:#fdfcf9;border-color:#e7e8e4}
+main>.wrap{padding-top:28px}
+.intro{background:#e8f2ff;border-radius:30px 30px 0 0;padding:clamp(45px,7vw,86px) 24px 40px}
+.intro h1{font-size:clamp(3rem,8vw,6rem);letter-spacing:-.065em}
+.intro .lead{color:#344d64}
+.intro+.hero-media{border:12px solid #e8f2ff;border-top:0;border-radius:0 0 30px 30px;background:#e8f2ff;aspect-ratio:auto}
+.intro+.hero-media img{height:auto;max-height:540px;object-fit:contain;border-radius:20px}
+.team-grid{gap:24px;margin-top:42px}
+.profile{background:white;border:1px solid #e3e8ed;border-radius:24px;padding:12px 12px 20px;transition:transform .2s ease,box-shadow .2s ease}
+.profile:hover{transform:translateY(-4px);box-shadow:0 12px 32px #172b3c12}
+.portrait{border-radius:16px;background:#e8f2ff}
+.profile h3,.profile p{margin-left:8px;margin-right:8px}
+.profile h3{font-size:1.3rem;margin-top:18px}
+.section{padding:clamp(54px,8vw,96px) 0}
+#team+.section{padding-top:0}
+.hero-media{border-radius:24px}
+.values{background:#eaf3ed}
+.value{background:#fff;border-radius:24px;padding:28px}
+.value-icon{background:#e8f2ff;border-radius:50%}
+.cta{background:#dceaff;color:#172b3c;margin:32px auto 0;width:min(1120px,100% - 40px);border-radius:30px;padding:clamp(40px,7vw,76px) 24px}
+.cta p{color:#344d64}
+.button{background:#005ebf}
+.secondary{background:#fff;color:#005ebf}
+@media(max-width:600px){main>.wrap{padding-top:16px}.intro{border-radius:22px 22px 0 0;padding:38px 16px 26px}.intro+.hero-media{border-width:8px;border-top:0;border-radius:0 0 22px 22px}.intro+.hero-media img{border-radius:14px}.team-grid{gap:12px}.profile{padding:8px 8px 16px;border-radius:17px}.portrait{border-radius:12px}.profile h3{font-size:1.1rem}.profile p{font-size:.85rem}.profile h3,.profile p{margin-left:4px;margin-right:4px}.cta{width:calc(100% - 32px)}}
+@media(prefers-reduced-motion:reduce){.profile{transition:none}.profile:hover{transform:none}}
 </style></head><body>
 <header><a class="back" href="/">&#8592; Home</a><a href="/" aria-label="Sigma Wash home"><img src="/transparent-logo.png" alt="Sigma Wash"></a></header>
 <main>
