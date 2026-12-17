@@ -884,9 +884,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .sidebar-nav a { border-radius:12px; font-weight:500; }
     .sidebar-card { background:#edf5ff; border-color:#d9e9ff; box-shadow:none; }
     .topbar-inner { padding-top:18px; padding-bottom:18px; }
-    .below-video-brand { display:flex; justify-content:center; align-items:center; margin:0 auto 24px; padding:8px 16px 16px; }
-    .below-video-brand .brand-wrap { background:transparent; padding:0; }
-    .below-video-brand .top-logo { height:clamp(100px, 16vw, 150px); width:auto; max-width:100%; object-fit:contain; }
+    .topbar { position:relative; inset:auto; background:#fff; border-bottom:1px solid var(--line); }
+    .topbar-inner { position:relative; justify-content:center; min-height:96px; padding-top:10px; padding-bottom:10px; }
+    .topbar-left { position:absolute; left:clamp(18px,3vw,28px); top:50%; transform:translateY(-50%); }
+    .topbar .brand-wrap { background:transparent; padding:0; }
+    .topbar .top-logo { height:clamp(76px,10vw,100px); width:auto; max-width:55vw; object-fit:contain; }
     .hero.hero-cinematic { min-height:100svh; margin-bottom:32px; padding-bottom:clamp(52px,9vh,110px); }
     .hero-cinematic::after { background:linear-gradient(180deg,rgba(8,20,34,.32),transparent 24%,rgba(8,20,34,.08) 42%,rgba(8,20,34,.8) 100%); }
     .hero-cinematic h1 { font-size:clamp(2.7rem,5.8vw,5.2rem); letter-spacing:-.055em; text-wrap:balance; }
@@ -991,6 +993,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <button class="menu-toggle" id="menuToggle" aria-label="Open sidebar">☰</button>
 
           </div>
+          <a href="#" class="brand-wrap" aria-label="Sigma Wash home">
+            <img src="transparent-logo.png" alt="Sigma Wash logo" class="top-logo" />
+          </a>
           <!--
           <nav class="menu" aria-label="Top navigation">
             <a href="#services">Packages</a>
@@ -1033,12 +1038,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             })();
           </script>
         </section>
-
-        <div class="below-video-brand">
-          <a href="#" class="brand-wrap" aria-label="Sigma Wash home">
-            <img src="transparent-logo.png" alt="Sigma Wash logo" class="top-logo" />
-          </a>
-        </div>
 
         <section class="glass-card" id="resources">
           <span class="section-kicker">Simple &amp; convenient</span>
