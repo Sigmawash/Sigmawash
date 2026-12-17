@@ -775,6 +775,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         width: 100%;
       }
     }
+  
+    .hero-video { width: 100%; max-width: 300px; justify-self: center; min-width: 0; margin: 0; }
+    .hero-video iframe { display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; border-radius: var(--radius-lg); background: #000; box-shadow: var(--shadow); }
+    .hero-video figcaption { margin-top: 10px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+    .hero-video a { color: var(--blue); }
+
   </style>
 </head>
   
@@ -862,6 +868,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <a href="contact.html">Order By Phone →</a>
             </div>
           </div>
+          <figure class="hero-video">
+            <iframe src="https://www.youtube.com/embed/gOULLb_V2xo?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=gOULLb_V2xo&amp;playsinline=1&amp;controls=1"
+              title="See how Sigma Wash works" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <figcaption>See how we work &middot; <a href="https://youtube.com/shorts/gOULLb_V2xo" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></figcaption>
+          </figure>
         </section>
 
         <section class="glass-card" id="resources">
