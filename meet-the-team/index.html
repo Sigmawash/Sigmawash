@@ -58,9 +58,9 @@ main>.wrap{padding-top:28px}
 // Add verified profiles here: {name, role, location, photo}. Photo is optional.
 const teamMembers = [
   {name:'Cole', role:'Director of Operations', photo:'IMG_2539.jpeg'},
-  {name:'Hailey', role:'Service Team Associate', photo:'IMG_2541.jpeg'},
+  {name:'Hailey', role:'Customer Care Specialist', photo:'IMG_2541.jpeg'},
   {name:'Maddy', role:'Team Lead', photo:'IMG_2544.jpeg'},
-  {name:'Karson', role:'Customer Care Specialist', photo:'IMG_2542.jpeg'}
+  {name:'Karson', role:'Service Team Associate', photo:'IMG_2542.jpeg'}
 ];
 const grid=document.getElementById('teamGrid');
 for(const member of teamMembers){const article=document.createElement('article');article.className='profile';const portrait=document.createElement('div');portrait.className='portrait';if(member.photo){const img=document.createElement('img');img.src=member.photo;img.alt=member.name || member.role;img.loading='lazy';portrait.append(img)}else{portrait.innerHTML='<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><circle cx="24" cy="15" r="9"/><path d="M6 44v-5a18 18 0 0 1 36 0v5z"/></svg>'}const name=document.createElement('h3');name.textContent=member.name || member.role;const role=document.createElement('p');role.textContent=member.role;article.append(portrait,name);if(member.name)article.append(role);if(member.location){const loc=document.createElement('p');loc.textContent=member.location;article.append(loc)}grid.append(article)}
