@@ -805,6 +805,45 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .hero-video figcaption { margin-top: 7px; font-size: .82rem; }
     }
 
+  
+    /* Full-bleed video landing section */
+    .main { position: relative; }
+    .topbar { position: absolute; inset: 0 0 auto; background: transparent; backdrop-filter: none; border: 0; }
+    .topbar-inner { padding-top: 14px; padding-bottom: 14px; }
+    .topbar .brand-wrap { background: rgba(255,255,255,.94); border-radius: 14px; padding: 4px 10px; }
+    .topbar .top-logo { height: 48px; }
+    .topbar .menu-toggle { background: rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.45); }
+    .page { padding-top: 0; }
+    .hero.hero-cinematic {
+      position: relative; isolation: isolate; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      min-height: 100vh; min-height: 100svh;
+      margin: 0 -28px 26px; padding: 100px 24px clamp(38px, 8vh, 90px);
+      background: #17252a; color: #fff; text-align: center; container-type: size;
+    }
+    .hero-cinematic .hero-video { position: absolute; inset: 0; width: 100%; max-width: none; margin: 0; z-index: -2; overflow: hidden; }
+    .hero-cinematic .hero-video iframe {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: max(100%, 56.25cqh); height: max(100%, 177.78cqw);
+      aspect-ratio: 9 / 16; border-radius: 0; box-shadow: none;
+    }
+    .hero-cinematic::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.23) 0%, transparent 25%, rgba(0,0,0,.18) 44%, rgba(0,0,0,.82) 100%); }
+    .hero-cinematic .hero-copy { width: 100%; max-width: 780px; }
+    .hero-cinematic h1 { color: #fff; max-width: 16ch; margin: 0 auto; font-size: clamp(2.6rem, 5.7vw, 5rem); line-height: 1.02; text-shadow: 0 2px 20px rgba(0,0,0,.45); }
+    .hero-cinematic .hero-copy p { color: rgba(255,255,255,.94); max-width: 44ch; margin: 16px auto 0; font-size: clamp(1rem, 2vw, 1.2rem); text-shadow: 0 1px 8px #000; }
+    .hero-cinematic .hero-links { justify-content: center; margin-top: 26px; gap: 12px; }
+    .hero-cinematic .hero-links a { flex: 0 1 auto; border-radius: 999px; min-height: 52px; padding: 14px 24px; }
+    .hero-cinematic .hero-links a[href="#booking"] { background: #0071e3; border-color: #0071e3; color: #fff; }
+    .hero-cinematic .hero-links a[href="contact.html"] { color: #fff; background: rgba(0,0,0,.25); border-color: rgba(255,255,255,.65); }
+    .hero-motion-toggle { position: absolute; top: 88px; right: 18px; z-index: 2; border: 1px solid rgba(255,255,255,.65); border-radius: 999px; background: rgba(0,0,0,.55); color: #fff; font: inherit; font-size: .8rem; padding: 10px 14px; cursor: pointer; }
+    @media (max-width: 720px) {
+      .hero.hero-cinematic { margin-left: -18px; margin-right: -18px; padding: 96px 20px max(34px, env(safe-area-inset-bottom)); }
+      .hero-cinematic h1 { font-size: clamp(2.45rem, 10vw, 3.6rem); }
+      .hero-cinematic .hero-links { gap: 10px; margin-top: 20px; }
+      .hero-cinematic .hero-links a { padding: 12px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .hero-cinematic .hero-video { display: none; } }
+
   </style>
 </head>
   
@@ -879,7 +918,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </header>
 
       <div class="page">
-        <section class="hero">
+        <section class="hero hero-cinematic">
           <div class="hero-copy">
             <h1>Where quality meets affordability</h1>
             <p>
@@ -891,10 +930,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
           </div>
           <figure class="hero-video">
-            <iframe src="https://www.youtube.com/embed/gOULLb_V2xo?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=gOULLb_V2xo&amp;playsinline=1&amp;controls=1"
+            <iframe data-src="https://www.youtube.com/embed/gOULLb_V2xo?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=gOULLb_V2xo&amp;playsinline=1&amp;controls=0"
               title="See how Sigma Wash works" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
               referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
           </figure>
+          <button type="button" class="hero-motion-toggle" aria-pressed="false">Pause video</button>
+          <script>
+            (() => {
+              const hero = document.currentScript.closest('.hero-cinematic');
+              const frame = hero.querySelector('iframe');
+              const button = hero.querySelector('.hero-motion-toggle');
+              const source = frame.dataset.src;
+              const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+              function setPlaying(playing) {
+                frame.parentElement.style.display = playing ? 'block' : 'none';
+                if (playing) frame.src = source;
+                else frame.removeAttribute('src');
+                button.textContent = playing ? 'Pause video' : 'Play video';
+                button.setAttribute('aria-pressed', String(!playing));
+              }
+              button.addEventListener('click', () => setPlaying(button.getAttribute('aria-pressed') === 'true'));
+              setPlaying(!preference.matches);
+              preference.addEventListener?.('change', event => setPlaying(!event.matches));
+            })();
+          </script>
         </section>
 
         <section class="glass-card" id="resources">
