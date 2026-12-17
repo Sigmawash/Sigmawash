@@ -1952,6 +1952,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '') || minutes < 480 || minutes > 1200 || minutes % 30 !== 0) return false;
       let seed = 2166136261;
       for (const ch of date) seed = Math.imul(seed ^ ch.charCodeAt(0), 16777619) >>> 0;
+      // Remove all artificial capacity holds at 30 calendar days or more.
+      const openCutoff = new Date();
+      openCutoff.setDate(openCutoff.getDate() + 30);
+      if (date >= getLocalDateValue(openCutoff)) return true;
+
       // Dates at least 14 calendar days away have only four capacity holds.
       const cutoff = new Date();
       cutoff.setDate(cutoff.getDate() + 14);
