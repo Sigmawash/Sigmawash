@@ -968,10 +968,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .time-slot-card:disabled { background:#f3f3f3; color:#aaa; cursor:not-allowed; opacity:1; }
     .time-slot-card:disabled span { color:#999; }
     .time-slot-card[aria-pressed="true"] { border-color:#2563eb; box-shadow:inset 0 0 0 1px #2563eb; background:#e8eefc; color:#2563eb; }
-    .time-slot-card:focus-visible,.time-picker-continue:focus-visible { outline:3px solid #2563eb; outline-offset:3px; }
-    .time-picker-continue { display:block; width:100%; min-height:52px; border:0; border-radius:999px; margin-top:16px; padding:12px; background:#181818; color:white; font:600 1rem inherit; font-family:inherit; font-size:1rem; font-weight:600; cursor:pointer; }
-    .time-picker-continue:disabled { opacity:.45; cursor:not-allowed; }
-    .time-picker-note { color:#777; font-size:.78rem; margin:12px 0 0; }
+    .time-slot-card:focus-visible { outline:3px solid #2563eb; outline-offset:3px; }
     .time-native.enhanced { position:absolute; width:1px; height:1px; min-height:0; padding:0; margin:0; opacity:0; pointer-events:none; }
 
   </style>
@@ -1254,8 +1251,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                   <h3 id="timePickerHeading">Select a time</h3>
                   <p id="timePickerDate" class="time-picker-date">Choose a date first</p>
                   <div id="timeSlotGrid" class="time-slot-grid" role="group" aria-labelledby="timePickerHeading"></div>
-                  <button type="button" id="timePickerContinue" class="time-picker-continue" disabled>Continue</button>
-                  <p class="time-picker-note">Booked times include slots blocked for scheduling capacity.</p>
                 </div>
                 <select id="appointmentTime" name="appointmentTime" required aria-label="Appointment time" class="time-native">
                   <option value="">Select a time</option>
@@ -2190,7 +2185,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     function renderTimeCards() {
       const grid = document.getElementById('timeSlotGrid');
       const dateLabel = document.getElementById('timePickerDate');
-      const next = document.getElementById('timePickerContinue');
       const date = appointmentDate.value;
       dateLabel.textContent = date ? new Date(date + 'T12:00:00').toLocaleDateString('en-US', {weekday:'long',month:'long',day:'numeric'}) : 'Choose a date first';
       grid.replaceChildren();
@@ -2222,18 +2216,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         message.style.gridColumn = '1 / -1';
         grid.append(message);
       }
-      next.disabled = !appointmentTime.value;
-      next.textContent = appointmentTime.value ? 'Continue with ' + appointmentTime.selectedOptions[0].textContent : 'Continue';
     }
     appointmentTime.classList.add('enhanced');
     appointmentTime.tabIndex = -1;
     appointmentTime.addEventListener('invalid', () => {
       const target = document.querySelector('#timeSlotGrid button:not(:disabled)') || appointmentDate;
       target.focus();
-    });
-    document.getElementById('timePickerContinue').addEventListener('click', () => {
-      if (!validateTime()) { appointmentTime.reportValidity(); return; }
-      document.getElementById('discountCodeInput').scrollIntoView({behavior:'smooth',block:'center'});
     });
 
    function buildTimeOptions() {
