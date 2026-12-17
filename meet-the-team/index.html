@@ -37,17 +37,17 @@ main>.wrap{padding-top:28px}
 @media(max-width:600px){.intro+.hero-media{aspect-ratio:1.45}.intro+.hero-media img{object-position:center 45%;transform:scale(1.06)}}
 
 /* Closer framing for Cole and Karson only. */
-.portrait img[src="IMG_2539.jpeg"],
-.portrait img[src="IMG_2542.jpeg"]{transform:scale(1.22);transform-origin:50% 38%}
+.portrait img[src="IMG_2539.webp"],
+.portrait img[src="IMG_2542.webp"]{transform:scale(1.22);transform-origin:50% 38%}
 
 /* Keep Karson aligned with the other profile cards, including on touch screens. */
-.portrait img[src="IMG_2542.jpeg"]{transform:scale(1.32);transform-origin:46% 20%;object-position:57% 42%}
+.portrait img[src="IMG_2542.webp"]{transform:scale(1.32);transform-origin:46% 20%;object-position:57% 42%}
 @media(hover:none){.profile:hover{transform:none;box-shadow:none}}
 </style></head><body>
 <header><a class="back" href="/">&#8592; Home</a><a href="/" aria-label="Sigma Wash home"><img src="/transparent-logo.png" alt="Sigma Wash"></a></header>
 <main>
 <div class="wrap"><section class="intro"><span class="eyebrow">About us</span><h1>We’re Sigma Wash.</h1><p class="lead">We believe taking care of your car should be simple, convenient and affordable. Get to know the people and principles behind our approach to a cleaner ride.</p></section>
-<div class="hero-media"><img src="IMG_2611.jpeg" alt="The Sigma Wash team" fetchpriority="high"></div>
+<div class="hero-media"><img src="IMG_2611.webp" alt="The Sigma Wash team" fetchpriority="high"></div>
 <section class="section center" id="team"><h2>Meet the people behind the clean</h2><p class="lead">Get to know the team behind Sigma Wash, from the people who care for your vehicle to those who help make your experience seamless.</p>
 <div class="team-grid" id="teamGrid" aria-label="Team profiles"></div><p class="empty-note" id="emptyNote">Team member profiles are coming soon.</p>
 </section><section class="section center" aria-label="Sigma Wash in action"><h2>See us in action</h2><div class="hero-media"><video autoplay loop src="/IMG_2589.mov" muted playsinline controls preload="auto" aria-label="Sigma Wash car washing video"></video></div></section></div>
@@ -57,10 +57,10 @@ main>.wrap{padding-top:28px}
 <script>
 // Add verified profiles here: {name, role, location, photo}. Photo is optional.
 const teamMembers = [
-  {name:'Cole', role:'Director of Operations', photo:'IMG_2539.jpeg'},
-  {name:'Hailey', role:'Customer Care Specialist', photo:'IMG_2541.jpeg'},
-  {name:'Maddy', role:'Team Lead', photo:'IMG_2544.jpeg'},
-  {name:'Karson', role:'Service Team Associate', photo:'IMG_2542.jpeg'}
+  {name:'Cole', role:'Director of Operations', photo:'IMG_2539.webp'},
+  {name:'Hailey', role:'Customer Care Specialist', photo:'IMG_2541.webp'},
+  {name:'Maddy', role:'Team Lead', photo:'IMG_2544.webp'},
+  {name:'Karson', role:'Service Team Associate', photo:'IMG_2542.webp'}
 ];
 const grid=document.getElementById('teamGrid');
 for(const member of teamMembers){const article=document.createElement('article');article.className='profile';const portrait=document.createElement('div');portrait.className='portrait';if(member.photo){const img=document.createElement('img');img.src=member.photo;img.alt=member.name || member.role;img.loading='lazy';portrait.append(img)}else{portrait.innerHTML='<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><circle cx="24" cy="15" r="9"/><path d="M6 44v-5a18 18 0 0 1 36 0v5z"/></svg>'}const name=document.createElement('h3');name.textContent=member.name || member.role;const role=document.createElement('p');role.textContent=member.role;article.append(portrait,name);if(member.name)article.append(role);if(member.location){const loc=document.createElement('p');loc.textContent=member.location;article.append(loc)}grid.append(article)}
