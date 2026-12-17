@@ -844,6 +844,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     }
     @media (prefers-reduced-motion: reduce) { .hero-cinematic .hero-video { display: none; } }
 
+  
+    .hero-cinematic .hero-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .hero-motion-toggle[hidden] { display: none; }
+    @media (prefers-reduced-motion: reduce) { .hero-cinematic .hero-video { display: block; } }
+
   </style>
 </head>
   
@@ -929,29 +934,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <a href="contact.html">Order By Phone →</a>
             </div>
           </div>
-          <figure class="hero-video">
-            <iframe data-src="https://www.youtube.com/embed/gOULLb_V2xo?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=gOULLb_V2xo&amp;playsinline=1&amp;controls=0"
-              title="See how Sigma Wash works" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <figure class="hero-video" aria-hidden="true">
+            <video src="/sigmawash-background.mp4" autoplay muted loop playsinline preload="metadata" disablepictureinpicture></video>
           </figure>
-          <button type="button" class="hero-motion-toggle" aria-pressed="false">Pause video</button>
+          <button type="button" class="hero-motion-toggle" hidden>Pause video</button>
           <script>
             (() => {
               const hero = document.currentScript.closest('.hero-cinematic');
-              const frame = hero.querySelector('iframe');
+              const video = hero.querySelector('video');
               const button = hero.querySelector('.hero-motion-toggle');
-              const source = frame.dataset.src;
               const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-              function setPlaying(playing) {
-                frame.parentElement.style.display = playing ? 'block' : 'none';
-                if (playing) frame.src = source;
-                else frame.removeAttribute('src');
-                button.textContent = playing ? 'Pause video' : 'Play video';
-                button.setAttribute('aria-pressed', String(!playing));
+              function sync() {
+                button.textContent = video.paused ? 'Play video' : 'Pause video';
               }
-              button.addEventListener('click', () => setPlaying(button.getAttribute('aria-pressed') === 'true'));
-              setPlaying(!preference.matches);
-              preference.addEventListener?.('change', event => setPlaying(!event.matches));
+              function start() { video.play().catch(sync); }
+              video.addEventListener('loadeddata', () => { button.hidden = false; sync(); });
+              video.addEventListener('error', () => { button.hidden = true; video.style.visibility = 'hidden'; });
+              video.addEventListener('play', sync);
+              video.addEventListener('pause', sync);
+              button.addEventListener('click', () => video.paused ? start() : video.pause());
+              if (preference.matches) { video.removeAttribute('autoplay'); video.pause(); }
+              preference.addEventListener?.('change', event => event.matches ? video.pause() : start());
             })();
           </script>
         </section>
