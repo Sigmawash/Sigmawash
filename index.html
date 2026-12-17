@@ -1156,6 +1156,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <form
             id="appointmentForm"
+            autocomplete="on"
             method="post"
             target="hiddenSubmitFrame"
             action="https://sigmawash-booking.quantitativemidwest.workers.dev/"
@@ -1163,6 +1164,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="form-grid">
               <input type="hidden" id="customerName" name="customerName" />
               <h3 class="form-heading">Your information</h3>
+              <div class="field full"><label style="display:flex;align-items:center;gap:8px;font-weight:normal;"><input type="checkbox" id="rememberBookingDetails" style="width:auto;min-height:0;"> Remember my contact, address and vehicle details on this device</label><button type="button" id="forgetBookingDetails" style="align-self:flex-start;background:none;border:0;padding:4px 0;color:inherit;text-decoration:underline;cursor:pointer;" hidden>Forget saved details</button></div>
 
               <div class="field">
                 <label for="firstName">First Name</label>
@@ -2303,6 +2305,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     });
 
     applyDiscountButton.addEventListener('click', async () => {
+      saveBookingDetails();
       await applyDiscountCode();
     });
 
@@ -2324,6 +2327,48 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     loadDiscountCodes().catch(() => {
       discountMessage.textContent = '';
     });
+
+    // Optional first-party autofill on returning visits; never save payment or appointment details.
+    const bookingMemoryKey = 'sigmawash.bookingDetails.v1';
+    const rememberDetails = document.getElementById('rememberBookingDetails');
+    const forgetDetails = document.getElementById('forgetBookingDetails');
+    const rememberedFields = ['firstName','lastName','phoneNumber','streetAddress','city','state','zipCode','vehicleColor','vehicleMake','vehicleModel'];
+    function clearBookingDetails() {
+      try { localStorage.removeItem(bookingMemoryKey); } catch (_) {}
+      rememberDetails.checked = false;
+      forgetDetails.hidden = true;
+    }
+    function restoreBookingDetails() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(bookingMemoryKey) || 'null');
+        if (!saved || typeof saved !== 'object') return;
+        rememberDetails.checked = true;
+        forgetDetails.hidden = false;
+        rememberedFields.forEach(id => {
+          const field = document.getElementById(id);
+          if (field && !field.value && typeof saved[id] === 'string') field.value = saved[id];
+        });
+        updateCustomerName();
+        updateFullAddress();
+      } catch (_) {}
+    }
+    function saveBookingDetails() {
+      if (!rememberDetails.checked) return;
+      try {
+        const saved = {};
+        rememberedFields.forEach(id => { saved[id] = document.getElementById(id).value.trim(); });
+        localStorage.setItem(bookingMemoryKey, JSON.stringify(saved));
+        forgetDetails.hidden = false;
+      } catch (_) {}
+    }
+    rememberDetails.addEventListener('change', () => { if (!rememberDetails.checked) clearBookingDetails(); });
+    forgetDetails.addEventListener('click', () => {
+      clearBookingDetails();
+      rememberedFields.forEach(id => { const field = document.getElementById(id); field.value = ''; field.setCustomValidity(''); });
+      updateCustomerName();
+      updateFullAddress();
+    });
+    restoreBookingDetails();
 
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
@@ -2437,6 +2482,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       showConfirmation();
 
       form.reset();
+      restoreBookingDetails();
       buildTimeOptions();
       submitButton.disabled = true;
       formSubmitted = false;
