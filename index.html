@@ -877,6 +877,63 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     }
     @media (prefers-reduced-motion:reduce) { .hero-cinematic .hero-links a { transition: none; } }
 
+  
+    /* Sigma Wash visual system */
+    :root { --bg:#f2f5f8; --text:#102034; --muted:#536275; --line:#dfe6ee; --blue:#006ddd; --blue-hover:#005ec4; --shadow:0 12px 36px rgba(18,40,66,.07); }
+    .sidebar { background:#fff; padding:24px 18px; }
+    .sidebar-nav a { border-radius:12px; font-weight:500; }
+    .sidebar-card { background:#edf5ff; border-color:#d9e9ff; box-shadow:none; }
+    .topbar-inner { padding-top:18px; padding-bottom:18px; }
+    .topbar .brand-wrap { border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,.12); }
+    .hero.hero-cinematic { min-height:100svh; margin-bottom:32px; padding-bottom:clamp(52px,9vh,110px); }
+    .hero-cinematic::after { background:linear-gradient(180deg,rgba(8,20,34,.32),transparent 24%,rgba(8,20,34,.08) 42%,rgba(8,20,34,.8) 100%); }
+    .hero-cinematic h1 { font-size:clamp(2.7rem,5.8vw,5.2rem); letter-spacing:-.055em; text-wrap:balance; }
+    .hero-cinematic .hero-links { margin-top:28px; }
+    .glass-card { background:#fff; border:1px solid var(--line); border-radius:26px; padding:clamp(22px,4vw,40px); margin-bottom:24px; }
+    .glass-card h2 { font-weight:750; letter-spacing:-.045em; }
+    .glass-card .subtext { font-size:1rem; line-height:1.65; max-width:75ch; }
+    .section-kicker { display:block; font-size:.73rem; font-weight:750; letter-spacing:.14em; text-transform:uppercase; color:#0064cc; margin-bottom:10px; }
+    .info-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .mini-card { background:#f7f9fc; border:1px solid var(--line); border-radius:20px; box-shadow:none; padding:24px; min-width:0; }
+    .mini-card h3 { font-size:1.25rem; }
+    .step-number { display:grid; place-items:center; width:40px; height:40px; margin-bottom:18px; border-radius:13px; background:#e2efff; color:#0064cc; font-weight:750; font-size:.85rem; }
+    #services .service-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    #services .mini-card { display:flex; flex-direction:column; gap:10px; }
+    #services .mini-card p { font-size:.94rem; }
+    #services .mini-card:nth-child(3) { background:#edf5ff; border-color:#b8d8ff; }
+    .package-price { display:block; font-size:2rem; font-weight:750; letter-spacing:-.04em; color:#005ebf; margin-top:auto; padding-top:14px; }
+    .package-link { display:inline-flex; align-self:flex-start; color:#005ebf; text-decoration:none; font-size:.9rem; font-weight:650; padding:8px 0; }
+    .booking-bottom { margin-top:0; }
+    .form-grid { gap:18px; }
+    .field { min-width:0; }
+    .form-grid .field:has(> input[type="hidden"]:only-child) { display:none; }
+    .form-heading { grid-column:1/-1; font-size:1.1rem; font-weight:700; padding-top:14px; border-top:1px solid var(--line); margin:6px 0 0; }
+    .form-heading:first-of-type { border:0; padding-top:0; }
+    input:not([type="checkbox"]):not([type="radio"]),select,textarea { background:#f8fafc; border-color:#dbe3ec; border-radius:12px; min-height:50px; font-size:16px; }
+    select { appearance:auto; }
+    .radio-card span { padding:36px 16px 18px; border-radius:14px; min-height:100px; }
+    .price-summary:not(:empty) { background:#edf5ff; padding:14px 16px; border-radius:12px; color:#064c98; }
+    #submitButton { min-height:54px; width:min(100%,340px); background:linear-gradient(140deg,#1889ff,#0059bf); box-shadow:0 6px 18px rgba(0,109,221,.18); }
+    #submitButton:disabled { background:#aab8c9; box-shadow:none; }
+    .site-footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; padding:26px 8px 12px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+    .site-footer a { color:#005ebf; text-decoration:none; font-weight:600; }
+    .site-footer nav { display:flex; flex-wrap:wrap; gap:16px; }
+    @media(max-width:1180px) and (min-width:721px) { #services .service-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:720px) {
+      .hero.hero-cinematic { min-height:100svh; margin-bottom:20px; padding-bottom:48px; }
+      .hero-cinematic h1 { font-size:clamp(2.35rem,9.5vw,3.6rem); }
+      .hero-cinematic .hero-links { gap:10px; margin-top:24px; }
+      .hero-cinematic .hero-links a { padding:13px 17px; }
+      .glass-card { padding:23px 19px; border-radius:22px; margin-bottom:16px; }
+      .info-grid,#services .service-grid { grid-template-columns:1fr; gap:12px; }
+      .mini-card { padding:20px; border-radius:17px; }
+      .form-grid { gap:15px; }
+      #submitButton { width:100%; }
+      .actions { width:100%; align-items:stretch; }
+      .site-footer { padding:20px 4px 10px; }
+    }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
   </style>
 </head>
   
@@ -979,14 +1036,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </section>
 
         <section class="glass-card" id="resources">
+          <span class="section-kicker">Simple &amp; convenient</span>
           <h2>How It Works</h2>
           <p class="subtext">A return to quality car washing with the accessibility of online ordering.</p>
           <div class="info-grid">
             <div class="mini-card">
+              <span class="step-number" aria-hidden="true">01</span>
               <h3>You Pick A Time</h3>
               <p>We offer speedy on-demand service.</p>
             </div>
             <div class="mini-card">
+              <span class="step-number" aria-hidden="true">02</span>
               <h3>We Clean</h3>
               <p>We arrive at the scheduled time to wash and clean your vehicle.</p>
             </div>
@@ -994,6 +1054,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </section>
 
         <section class="glass-card" id="services">
+          <span class="section-kicker">Our services</span>
           <h2>Offerings</h2>
           <p class="subtext">Choose from one of the service offerings.</p>
           <div class="service-grid">
@@ -1001,18 +1062,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="mini-card">
               <h3>Exterior Fresh</h3>
               <p>A 6 stage process with a micro-detail walkaround. We start with a pre-soak to remove dust and debris. We then follow with an application of our glycerin enhanced ultra shine soap. We then work our way around the vehicle top to bottom with a high density ultra soft brush. Once the vehicle is clean it is power dried. We then apply a long-lasting tire shine to give your tires a wet, saturated look. To complete the process, one of our team members will micro-detail any highly reflective surfaces such as vehicle trim or decals. 
-                <span id="serviceCardExteriorPrice">$28</span></p>
+                </p><span class="package-price" id="serviceCardExteriorPrice">$28</span><a class="package-link" href="#booking">Book this service</a>
             </div>
             
             <div class="mini-card">
               <h3>Interior Fresh</h3>
               <p>We begin with vacuuming the vehicle and then continue with a thorough dashboard and center console wipe down. To finish the process we spray down all glass surfaces and clean them with a microfiber towel to leave a streak-free shine.
-                <span id="serviceCardInteriorPrice">$42</span></p>
+                </p><span class="package-price" id="serviceCardInteriorPrice">$42</span><a class="package-link" href="#booking">Book this service</a>
            </div>
             
             <div class="mini-card">
               <h3>Sigma Combo</h3>
-              <p>We refer to this wash as the Sigma Standard. Your vehicle is left exceptionally fresh with our detailed exterior wash and our thorough interior cleaning. <span id="serviceCardTotalPrice">$70</span></p>
+              <p>We refer to this wash as the Sigma Standard. Your vehicle is left exceptionally fresh with our detailed exterior wash and our thorough interior cleaning. </p><span class="package-price" id="serviceCardTotalPrice">$70</span><a class="package-link" href="#booking">Book this service</a>
             </div>
 
             <!--
@@ -1023,10 +1084,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             -->
             
           </div>
-          </div>
+          
         </section>
 
         <section class="glass-card booking-bottom" id="booking">
+          <span class="section-kicker">Schedule your wash</span>
           <h2>Order Here</h2>
           <p class="subtext">
             Enter your details below. Payment is collected upon completion of services. Press "Pay Now" button after ordering if you wish to pay in advance. We accept all major forms of payment including Google Pay and Apple Pay and we offer a money-back satisfaction guarantee. No tipping required. All of our employees are compensated on an hourly basis.
@@ -1042,6 +1104,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           >
             <div class="form-grid">
               <input type="hidden" id="customerName" name="customerName" />
+              <h3 class="form-heading">Your information</h3>
 
               <div class="field">
                 <label for="firstName">First Name</label>
@@ -1058,6 +1121,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="Enter your phone number" inputmode="tel" autocomplete="tel" required />
               </div>
 
+              <h3 class="form-heading">Your vehicle</h3>
               <div class="field">
                 <label for="vehicleColor">Car Color</label>
                 <input type="text" id="vehicleColor" name="vehicleColor" placeholder="Example: Black" required />
@@ -1077,6 +1141,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               
               </div>
 
+              <h3 class="form-heading">Service address</h3>
               <div class="field">
                 <label for="streetAddress">Street Address *</label>
                 <input type="text" id="streetAddress" name="streetAddress" placeholder="123 Main St" autocomplete="address-line1" required />
@@ -1102,6 +1167,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                
               </div>
 
+              <h3 class="form-heading">Appointment date &amp; time</h3>
               <div class="field">
                 <label for="appointmentDate">Date</label>
                 <input type="date" id="appointmentDate" name="appointmentDate" required />
@@ -1216,7 +1282,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <iframe name="hiddenSubmitFrame" title="Hidden form submit frame" style="display:none;"></iframe>
         </section>
 
-        <div class="footer-space"></div>
+        <footer class="site-footer"><strong>Sigma Wash</strong><nav aria-label="Footer navigation"><a href="tel:+19133577522">Call us</a><a href="/contact/">Contact</a><a href="/TrackYourOrder/">Track your order</a><a href="/Privacy%20Policy.html">Privacy</a></nav></footer>
       </div>
     </main>
   </div>
