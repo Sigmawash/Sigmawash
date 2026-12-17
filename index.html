@@ -972,7 +972,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .time-native.enhanced { position:absolute; width:1px; height:1px; min-height:0; padding:0; margin:0; opacity:0; pointer-events:none; }
 
   
-    /* Responsive landing video with a soft, matching background for portrait footage. */
+    /* Responsive landing video with edge-to-edge proportional video scaling. */
     .page { max-width: none; container-type: inline-size; }
     .page > :not(.hero-cinematic) { max-width: var(--max-width); margin-inline: auto; }
     .hero.hero-cinematic {
@@ -985,12 +985,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       container-type: inline-size;
     }
     .hero-cinematic .hero-video { background: #17252a; }
-    .hero-cinematic .hero-video canvas {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; filter: blur(28px) brightness(.72);
-      transform: scale(1.12); pointer-events: none;
-    }
-    .hero-cinematic .hero-video video { object-fit: contain; object-position: center; }
+    .hero-cinematic .hero-video video { object-fit: cover; object-position: 50% 50%; }
     .hero-cinematic h1 { font-size: clamp(1.8rem, 6cqw, 5rem); }
     .hero-cinematic .hero-links { flex-wrap: wrap; margin-top: clamp(12px, 3vh, 28px); }
     @media (max-width: 720px) {
@@ -1085,7 +1080,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
           </div>
           <figure class="hero-video" aria-hidden="true">
-            <canvas class="hero-video-backdrop" width="96" height="170"></canvas>
             <video data-src="/IMG_2589.mov" muted loop playsinline preload="none" disablepictureinpicture></video>
           </figure>
           <script>
@@ -1093,32 +1087,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               const video = document.currentScript.closest('.hero-cinematic').querySelector('video');
               const hero = video.closest('.hero-cinematic');
               const header = hero.closest('.main').querySelector('.topbar');
-              const backdrop = hero.querySelector('canvas');
-              const ctx = backdrop.getContext('2d');
               function measureHeader() {
                 hero.style.setProperty('--hero-header-height', header.getBoundingClientRect().height + 'px');
               }
               measureHeader();
               if ('ResizeObserver' in window) new ResizeObserver(measureHeader).observe(header);
               else window.addEventListener('resize', measureHeader);
-              let framePending = false;
-              function paintBackdrop() {
-                framePending = false;
-                if (ctx && video.readyState >= 2 && video.videoWidth) {
-                  const height = Math.max(1, Math.round(backdrop.width * video.videoHeight / video.videoWidth));
-                  if (backdrop.height !== height) backdrop.height = height;
-                  ctx.drawImage(video, 0, 0, backdrop.width, backdrop.height);
-                }
-                if (!video.paused && !video.ended) scheduleBackdrop();
-              }
-              function scheduleBackdrop() {
-                if (framePending || !ctx) return;
-                framePending = true;
-                if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(paintBackdrop);
-                else requestAnimationFrame(paintBackdrop);
-              }
-              video.addEventListener('playing', scheduleBackdrop);
-              video.addEventListener('loadeddata', scheduleBackdrop);
               const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
               let imagesReady = false;
               function applyPreference() {
