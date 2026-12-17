@@ -1255,7 +1255,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                   <p id="timePickerDate" class="time-picker-date">Choose a date first</p>
                   <div id="timeSlotGrid" class="time-slot-grid" role="group" aria-labelledby="timePickerHeading"></div>
                   <button type="button" id="timePickerContinue" class="time-picker-continue" disabled>Continue</button>
-                  <p class="time-picker-note">Reserved times are unavailable for scheduling capacity.</p>
+                  <p class="time-picker-note">Booked times include slots blocked for scheduling capacity.</p>
                 </div>
                 <select id="appointmentTime" name="appointmentTime" required aria-label="Appointment time" class="time-native">
                   <option value="">Select a time</option>
@@ -2194,7 +2194,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         const time = document.createElement('strong');
         time.textContent = label;
         const status = document.createElement('span');
-        status.textContent = option.disabled ? 'Reserved' : selected ? 'Selected' : 'Available';
+        status.textContent = option.disabled ? 'Booked' : selected ? 'Selected' : 'Available';
         button.append(time, status);
         button.addEventListener('click', () => {
           appointmentTime.value = option.value;
