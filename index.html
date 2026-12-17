@@ -849,6 +849,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .hero-motion-toggle[hidden] { display: none; }
     @media (prefers-reduced-motion: reduce) { .hero-cinematic .hero-video { display: block; } }
 
+      .hero-cinematic .hero-video { pointer-events: none; }
   </style>
 </head>
   
@@ -937,24 +938,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <figure class="hero-video" aria-hidden="true">
             <video src="/IMG_2589.mov" autoplay muted loop playsinline preload="metadata" disablepictureinpicture></video>
           </figure>
-          <button type="button" class="hero-motion-toggle" hidden>Pause video</button>
           <script>
             (() => {
-              const hero = document.currentScript.closest('.hero-cinematic');
-              const video = hero.querySelector('video');
-              const button = hero.querySelector('.hero-motion-toggle');
+              const video = document.currentScript.closest('.hero-cinematic').querySelector('video');
               const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-              function sync() {
-                button.textContent = video.paused ? 'Play video' : 'Pause video';
+              function applyPreference() {
+                if (preference.matches) { video.removeAttribute('autoplay'); video.pause(); }
+                else { video.autoplay = true; video.play().catch(() => {}); }
               }
-              function start() { video.play().catch(sync); }
-              video.addEventListener('loadeddata', () => { button.hidden = false; sync(); });
-              video.addEventListener('error', () => { button.hidden = true; video.style.visibility = 'hidden'; });
-              video.addEventListener('play', sync);
-              video.addEventListener('pause', sync);
-              button.addEventListener('click', () => video.paused ? start() : video.pause());
-              if (preference.matches) { video.removeAttribute('autoplay'); video.pause(); }
-              preference.addEventListener?.('change', event => event.matches ? video.pause() : start());
+              applyPreference();
+              preference.addEventListener?.('change', applyPreference);
+              video.addEventListener('error', () => { video.style.visibility = 'hidden'; });
             })();
           </script>
         </section>
