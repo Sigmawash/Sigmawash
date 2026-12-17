@@ -1007,9 +1007,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             Enter your details below. Payment is collected upon completion of services. Press "Pay Now" button after ordering if you wish to pay in advance. We accept all major forms of payment including Google Pay and Apple Pay and we offer a money-back satisfaction guarantee. No tipping required. All of our employees are compensated on an hourly basis.
           </p>
 
-          <div style="margin-bottom:20px; padding:14px 16px; border:1px solid #b7e4c7; background:#ecfdf3; color:#14532d; border-radius:16px; font-weight:700;">
-            Orders are available starting July 21, 2026.
-          </div>
+          
 
           <form
             id="appointmentForm"
@@ -1086,6 +1084,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
               <div class="field">
                 <label for="appointmentTime">Time</label>
+                <span class="field-note">Select an available appointment time. Some times are reserved for scheduling capacity.</span>
                 <select id="appointmentTime" name="appointmentTime" required>
                   <option value="">Select a time</option>
                 </select>
@@ -1257,8 +1256,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <script>
     // Customers may place orders only after July 20, 2026.
-    // The first allowed booking date is July 21, 2026.
-    const ORDER_START_DATE = '2026-07-21';
 
     const sidebar = document.getElementById('sidebar');
     const overlay = document.getElementById('overlay');
@@ -1742,7 +1739,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     function setMinimumAppointmentDate() {
       const todayValue = getLocalDateValue(new Date());
-      const minimumDate = todayValue > ORDER_START_DATE ? todayValue : ORDER_START_DATE;
+      const minimumDate = todayValue;
 
       appointmentDate.min = minimumDate;
 
@@ -1763,7 +1760,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       const isValid = appointmentDate.value >= minimumDate;
 
       appointmentDate.setCustomValidity(
-        isValid ? '' : 'Orders can only be placed for July 21, 2026 or later.'
+        isValid ? '' : 'Please choose today or a future date.'
       );
 
       return isValid;
@@ -1783,6 +1780,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       return Math.ceil(oneHourFromNowMinutes / 15) * 15;
     }
 
+    // Reserve capacity using a stable, date-based schedule of offered appointments.
+    // Blocked slots are not represented as existing customer bookings.
+    function isOfferedSlot(date, minutes) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '') || minutes < 480 || minutes > 1200 || minutes % 15 !== 0) return false;
+      let seed = 2166136261;
+      for (const ch of date) seed = Math.imul(seed ^ ch.charCodeAt(0), 16777619) >>> 0;
+      // Offer one start per hour, varying between :00, :15, :30 and :45.
+      const hour = Math.floor(minutes / 60);
+      const offset = hour === 20 ? 0 : ((Math.imul(seed ^ hour, 2246822519) >>> 0) % 4) * 15;
+      return minutes % 60 === offset;
+    }
+
     function validateTime() {
       const value = appointmentTime.value;
 
@@ -1799,6 +1808,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       if (!isValidInterval) {
         appointmentTime.setCustomValidity('Please choose a time in 15-minute increments only.');
+        return false;
+      }
+
+      if (!isOfferedSlot(appointmentDate.value, selectedMinutes)) {
+        appointmentTime.setCustomValidity('This time is not available. Please select another time.');
         return false;
       }
 
@@ -1995,7 +2009,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     const options = ['<option value="">Select a time</option>'];
 
-    if (appointmentDate.value && !validateDate()) {
+    if (!appointmentDate.value || !validateDate()) {
       appointmentTime.innerHTML = options.join('');
       return;
     }
@@ -2024,11 +2038,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         minute: '2-digit'
       });
 
-      options.push(`<option value="${value}">${label}</option>`);
+      const offered = isOfferedSlot(appointmentDate.value, totalMinutes);
+      options.push(offered ? `<option value="${value}">${label}</option>` : `<option value="${value}" disabled>${label} — Not available</option>`);
     }
 
-    if (options.length === 1) {
-      options.push('<option value="" disabled>No times available today</option>');
+    if (!options.slice(1).some(option => !option.includes(' disabled'))) {
+      options.push('<option value="" disabled>No available times — choose another date</option>');
     }
 
     appointmentTime.innerHTML = options.join('');
@@ -2167,9 +2182,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       setMinimumAppointmentDate();
 
       if (!appointmentDate.value || appointmentDate.value < appointmentDate.min) {
-        appointmentDate.setCustomValidity('Orders can only be placed for July 21, 2026 or later.');
+        appointmentDate.setCustomValidity('Please choose today or a future date.');
         appointmentDate.reportValidity();
-        statusMessage.textContent = 'Orders can only be placed for July 21, 2026 or later.';
+        statusMessage.textContent = 'Please choose today or a future date.';
         statusMessage.style.color = '#d70015';
         return;
       }
