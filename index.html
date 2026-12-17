@@ -781,6 +781,30 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .hero-video figcaption { margin-top: 10px; text-align: center; color: var(--muted); font-size: 0.9rem; }
     .hero-video a { color: var(--blue); }
 
+  
+    /* Compact, responsive homepage hero */
+    .hero { gap: clamp(20px, 4vw, 48px); padding: 24px 0 36px; }
+    .hero h1 { max-width: 15ch; font-size: clamp(2.35rem, 4.5vw, 4.5rem); line-height: 1.04; }
+    .hero-copy p { margin-top: 14px; line-height: 1.5; }
+    .hero-links { gap: 10px; margin-top: 20px; align-items: center; }
+    .hero-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 12px 18px; border-radius: 12px; font-size: .94rem; font-weight: 600; border: 1px solid var(--line); background: #fff; }
+    .hero-links a[href="#booking"] { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .hero-links a[href="#booking"]:hover { background: var(--blue-hover); color: #fff; }
+    .hero-video { max-width: 280px; }
+    .hero-video iframe { border-radius: 18px; }
+    @media (max-width: 920px) {
+      .topbar-inner { padding-top: 6px; padding-bottom: 6px; }
+      .top-logo { height: 52px; }
+      .page { padding-top: 18px; }
+      .hero { gap: 18px; padding: 6px 0 24px; }
+      .hero h1 { max-width: none; font-size: clamp(2rem, 7.8vw, 3.2rem); line-height: 1.06; }
+      .hero-copy p { font-size: 1rem; margin-top: 10px; line-height: 1.45; }
+      .hero-links { margin-top: 15px; }
+      .hero-links a { flex: 1 1 auto; padding: 10px 12px; font-size: .875rem; }
+      .hero-video { max-width: 230px; }
+      .hero-video figcaption { margin-top: 7px; font-size: .82rem; }
+    }
+
   </style>
 </head>
   
@@ -863,8 +887,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </p>
             <div class="hero-links">
               <a href="#booking">Order Online Now →</a>
-            </div>
-            <div class="hero-links">
               <a href="contact.html">Order By Phone →</a>
             </div>
           </div>
