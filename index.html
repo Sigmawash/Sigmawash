@@ -1392,7 +1392,7 @@ function gtag_report_conversion(url) {
 
               <div class="field full">
                 <div class="actions">
-                  <button type="submit" class="button" id="submitButton" disabled onclick="gtag_report_conversion();">Book Now</button>
+                  <button type="submit" class="button" id="submitButton" disabled">Book Now</button>
                   <div class="status" id="statusMessage"></div>
                 </div>
               </div>
@@ -2520,6 +2520,9 @@ function gtag_report_conversion(url) {
       formSubmitted = true;
       statusMessage.textContent = 'Submitting...';
       statusMessage.style.color = '#0071e3';
+      
+      gtag_report_conversion();
+      
       HTMLFormElement.prototype.submit.call(form);
     });
 
