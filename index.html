@@ -1546,6 +1546,7 @@ function gtag_report_conversion(url) {
 
     const SQUARE_PAYMENT_URL = 'https://square.link/u/BOYzx6qS';
     let formSubmitted = false;
+    let bookingInProgress = false;
     let pendingBookingDetails = null;
     let latestConfirmationText = '';
     let latestConfirmationNumber = '';
@@ -1621,7 +1622,7 @@ function gtag_report_conversion(url) {
     }
 
     function updateSubmitState() {
-      submitButton.disabled = !agreeTerms.checked;
+      submitButton.disabled = bookingInProgress || !agreeTerms.checked;
     }
 
     function normalizeValue(value) {
@@ -2513,11 +2514,29 @@ function gtag_report_conversion(url) {
         return;
       }
 
-      if (formSubmitted) return;
-      // Open the secure payment link directly during the user's click.
-      window.open(SQUARE_PAYMENT_URL, '_blank', 'popup,width=540,height=760,noopener,noreferrer');
-
-      await applyDiscountCode();
+      if (formSubmitted || bookingInProgress) return;
+      bookingInProgress = true;
+      submitButton.disabled = true;
+      // Prepare the booking synchronously during the holiday offer; outside the offer,
+      // wait for discount validation before submitting.
+      try {
+        if (holidayDiscount()) {
+          activeDiscount = holidayDiscount();
+        } else {
+          const discountResult = await applyDiscountCode();
+          if (!discountResult.isValid) {
+            bookingInProgress = false;
+            updateSubmitState();
+            return;
+          }
+        }
+      } catch (error) {
+        bookingInProgress = false;
+        updateSubmitState();
+        statusMessage.textContent = 'Unable to prepare your booking. Please try again.';
+        statusMessage.style.color = '#d70015';
+        return;
+      }
 
       const pricing = syncPriceFields();
       const confirmationNumber = generateConfirmationNumber();
@@ -2545,9 +2564,21 @@ function gtag_report_conversion(url) {
       statusMessage.textContent = 'Submitting...';
       statusMessage.style.color = '#0071e3';
       
-      gtag_report_conversion();
-      
-      HTMLFormElement.prototype.submit.call(form);
+      // Submit the complete booking to the existing notification backend first.
+      // Optional payment and analytics must never prevent this request.
+      try {
+        HTMLFormElement.prototype.submit.call(form);
+      } catch (error) {
+        formSubmitted = false;
+        bookingInProgress = false;
+        pendingBookingDetails = null;
+        updateSubmitState();
+        statusMessage.textContent = 'Unable to submit your booking. Please try again.';
+        statusMessage.style.color = '#d70015';
+        return;
+      }
+      try { window.open(SQUARE_PAYMENT_URL, '_blank', 'popup,width=540,height=760,noopener,noreferrer'); } catch (_) {}
+      try { gtag_report_conversion(); } catch (_) {}
     });
 
     // Track only bookings explicitly confirmed by the booking Worker.
@@ -2595,6 +2626,7 @@ function gtag_report_conversion(url) {
       buildTimeOptions();
       submitButton.disabled = true;
       formSubmitted = false;
+      bookingInProgress = false;
       activeDiscount = holidayDiscount();
       discountMessage.textContent = holidayDiscount() ? 'Holiday offer automatically applied: 15% off wash packages.' : '';
       enteredDiscountCodeInput.value = '';
