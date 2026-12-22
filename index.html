@@ -1706,7 +1706,7 @@ function gtag_report_conversion(url) {
 
     function syncPriceFields() {
       const pricing = calculatePricing(getSelectedServiceType());
-      enteredDiscountCodeInput.value = holidayDiscount() ? 'HOLIDAY15' : discountCodeInput.value.trim();
+      enteredDiscountCodeInput.value = discountCodeInput.value.trim();
       discountCodeHidden.value = activeDiscount ? activeDiscount.code : '';
       discountPercentageInput.value = activeDiscount ? formatDiscountPercentage(activeDiscount.percentage) : '';
       originalPriceInput.value = pricing.originalTotal ? pricing.originalTotal.toFixed(2) : '';
@@ -1838,6 +1838,7 @@ function gtag_report_conversion(url) {
       const enteredCode = discountCodeInput.value.trim();
       if (holidayDiscount()) {
         activeDiscount = holidayDiscount();
+        discountCodeInput.value = activeDiscount.code;
         setDiscountMessage('Holiday offer automatically applied: 15% off wash packages.', '#248a3d');
         updateDisplayedServicePrices();
         updatePriceSummary();
@@ -2469,7 +2470,7 @@ function gtag_report_conversion(url) {
     updateFullAddress();
     updateDisplayedServicePrices();
     updatePriceSummary();
-    if (holidayDiscount()) { applyDiscountCode(); discountCodeInput.disabled = true; applyDiscountButton.disabled = true; } else { loadDiscountCodes().catch(() => { discountMessage.textContent = ''; }); }
+    if (holidayDiscount()) { applyDiscountCode(); discountCodeInput.readOnly = true; applyDiscountButton.disabled = true; } else { loadDiscountCodes().catch(() => { discountMessage.textContent = ''; }); }
 
     // Remove previously stored optional booking details; use native browser autofill only.
     try { localStorage.removeItem('sigmawash.bookingDetails.v1'); } catch (_) {}
@@ -2522,6 +2523,7 @@ function gtag_report_conversion(url) {
       try {
         if (holidayDiscount()) {
           activeDiscount = holidayDiscount();
+          discountCodeInput.value = activeDiscount.code;
         } else {
           const discountResult = await applyDiscountCode();
           if (!discountResult.isValid) {
@@ -2577,8 +2579,8 @@ function gtag_report_conversion(url) {
         statusMessage.style.color = '#d70015';
         return;
       }
-      try { window.open(SQUARE_PAYMENT_URL, '_blank', 'popup,width=540,height=760,noopener,noreferrer'); } catch (_) {}
       try { gtag_report_conversion(); } catch (_) {}
+      // Payment remains available from the confirmation dialog after the booking request completes.
     });
 
     // Track only bookings explicitly confirmed by the booking Worker.
@@ -2628,6 +2630,7 @@ function gtag_report_conversion(url) {
       formSubmitted = false;
       bookingInProgress = false;
       activeDiscount = holidayDiscount();
+      discountCodeInput.value = activeDiscount ? activeDiscount.code : '';
       discountMessage.textContent = holidayDiscount() ? 'Holiday offer automatically applied: 15% off wash packages.' : '';
       enteredDiscountCodeInput.value = '';
       discountCodeHidden.value = '';
