@@ -1018,6 +1018,17 @@ function gtag_report_conversion(url) {
 .holiday-banner strong{color:#f5dca7}.holiday-banner a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .holiday-original{font-size:.65em;color:#687583;font-weight:500;margin-right:8px}
 </style>
+<style>
+#services .service-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#services .mini-card{gap:12px;padding:clamp(16px,2vw,24px)}
+#services .mini-card h3{margin:0;font-size:1.2rem}
+#services .mini-card .service-description{color:#24364a;font-size:.96rem;line-height:1.5;font-weight:500}
+#services .service-features{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:.86rem;line-height:1.45;color:var(--muted)}
+#services .service-features li{display:flex;align-items:baseline;gap:8px}
+#services .service-features li::before{content:"✓";color:#0064cc;font-weight:700;flex:none}
+#services .package-price{padding-top:10px}
+@media(max-width:900px){#services .service-grid{grid-template-columns:1fr}#services .mini-card{padding:20px}}
+</style>
 </head>
   
 <body>
@@ -1185,17 +1196,17 @@ function gtag_report_conversion(url) {
             
             <div class="mini-card">
               <h3>Exterior Fresh</h3>
-              <p>A gentle hand wash for a clean, glossy exterior.<br><span style="color:var(--muted)">Hand wash · Power drying · Tire shine · Trim cleaning</span></p><span class="package-price" id="serviceCardExteriorPrice">$28</span><a class="package-link" href="#booking">Book this service</a>
+              <p class="service-description">A spotless exterior with a lasting shine.</p><ul class="service-features"><li>Gentle hand wash</li><li>Power drying</li><li>Tire shine &amp; trim cleaning</li></ul><span class="package-price" id="serviceCardExteriorPrice">$28</span><a class="package-link" href="#booking">Book this service</a>
             </div>
             
             <div class="mini-card">
               <h3>Interior Fresh</h3>
-              <p>A thoroughly refreshed and comfortable interior.<br><span style="color:var(--muted)">Vacuuming · Dashboard · Center console · Interior glass</span></p><span class="package-price" id="serviceCardInteriorPrice">$42</span><a class="package-link" href="#booking">Book this service</a>
+              <p class="service-description">A clean, fresh cabin from top to bottom.</p><ul class="service-features"><li>Thorough vacuuming</li><li>Dashboard &amp; console cleaning</li><li>Streak-free interior glass</li></ul><span class="package-price" id="serviceCardInteriorPrice">$42</span><a class="package-link" href="#booking">Book this service</a>
            </div>
             
             <div class="mini-card">
               <h3>Sigma Combo</h3>
-              <p>The complete Sigma Wash experience.<br><span style="color:var(--muted)">Everything included in Exterior Fresh and Interior Fresh.</span></p><span class="package-price" id="serviceCardTotalPrice">$70</span><a class="package-link" href="#booking">Book this service</a>
+              <p class="service-description">Complete care, inside and out.</p><ul class="service-features"><li>Everything in Exterior Fresh</li><li>Everything in Interior Fresh</li></ul><span class="package-price" id="serviceCardTotalPrice">$70</span><a class="package-link" href="#booking">Book this service</a>
             </div>
 
             <!--
