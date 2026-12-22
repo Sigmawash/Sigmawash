@@ -1209,6 +1209,39 @@ function gtag_report_conversion(url) {
           
         </section>
 
+        <section class="glass-card" id="home-reviews" aria-labelledby="hr-title">
+<style>
+#home-reviews .hr-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,250px);gap:24px;align-items:center;margin-bottom:20px}
+#home-reviews .hr-summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0;color:var(--muted)}
+#home-reviews .hr-score{font-size:1.65rem;color:#102034;font-weight:750}
+#home-reviews .hr-stars{color:#b97900;letter-spacing:.06em;font-size:1.15rem}
+#home-reviews .hr-empty{color:#a7afba}
+#home-reviews .hr-links{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+#home-reviews .hr-google{display:inline-flex;align-items:center;background:#102034;color:white;border-radius:10px;padding:10px 14px;text-decoration:none;font-size:.9rem;font-weight:650}
+#home-reviews .hr-all{font-weight:650;font-size:.9rem}
+#home-reviews .hr-dist{display:grid;gap:5px;font-size:.8rem;color:var(--muted)}
+#home-reviews .hr-bar{display:grid;grid-template-columns:30px 1fr 16px;gap:8px;align-items:center}
+#home-reviews .hr-track{height:7px;border-radius:99px;background:#e7ebf0;overflow:hidden}
+#home-reviews .hr-track i{display:block;height:100%;background:#d49a22;border-radius:99px}
+#home-reviews .hr-scroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+#home-reviews .hr-card{flex:0 0 calc((100% - 24px)/3);min-width:230px;box-sizing:border-box;scroll-snap-align:start;background:#f3f6fa;border:1px solid #dce3eb;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;color:#102034}
+#home-reviews .hr-card p{font-size:.95rem;line-height:1.5;margin:0;flex:1}
+#home-reviews .hr-person{display:flex;gap:9px;align-items:center;font-size:.9rem}
+#home-reviews .hr-person span{display:grid;place-items:center;width:35px;height:35px;border-radius:50%;background:#e0edff;color:#005ebf;font-weight:700}
+#home-reviews .hr-nav{display:flex;justify-content:center;gap:12px;margin-top:10px}
+#home-reviews .hr-nav button{width:38px;height:38px;border:1px solid #dce3eb;background:#fff;border-radius:50%;font-size:1.4rem;color:#102034;cursor:pointer}
+#home-reviews a:focus-visible,#home-reviews button:focus-visible,#home-reviews .hr-scroll:focus-visible{outline:3px solid #0071e3;outline-offset:3px}
+@media(max-width:650px){#home-reviews .hr-head{grid-template-columns:1fr;gap:12px}#home-reviews .hr-card{flex-basis:85%;min-width:0}#home-reviews .hr-dist{max-width:300px}}
+</style>
+<div class="hr-head"><div><h2 id="hr-title">What Our Customers Say</h2><div class="hr-summary"><span class="hr-score">4.7/5</span><span class="hr-stars" aria-hidden="true">★★★★<span style="background:linear-gradient(90deg,#b97900 70%,#a7afba 70%);background-clip:text;-webkit-background-clip:text;color:transparent">★</span></span><span>Based on 10 website reviews</span></div><div class="hr-links"><a class="hr-google" href="https://www.google.com/maps/search/?api=1&amp;query=Sigma%20Wash%20Kansas%20City%20913-357-7522" target="_blank" rel="noopener noreferrer">Find us on Google ↗</a><a class="hr-all" href="/Reviews.html">All website reviews →</a></div></div><div class="hr-dist" aria-label="Website review breakdown: 7 five-star, 3 four-star, no lower ratings"><div class="hr-bar"><span>5 ★</span><span class="hr-track"><i style="width:70%"></i></span><span>7</span></div><div class="hr-bar"><span>4 ★</span><span class="hr-track"><i style="width:30%"></i></span><span>3</span></div><div class="hr-bar"><span>3 ★</span><span class="hr-track"><i style="width:0%"></i></span><span>0</span></div><div class="hr-bar"><span>2 ★</span><span class="hr-track"><i style="width:0%"></i></span><span>0</span></div><div class="hr-bar"><span>1 ★</span><span class="hr-track"><i style="width:0%"></i></span><span>0</span></div></div></div>
+<div class="hr-scroll" tabindex="0" aria-label="Customer testimonials"><article class="hr-card"><div class="hr-stars" aria-label="5 out of 5 stars">★★★★★<span class="hr-empty"></span></div><p>“This saves me a lot of time. I'm a stay at home dad with 3 kids so I don't always have time to go to the car wash.”</p><div class="hr-person"><span aria-hidden="true">CL</span><strong>Christopher L.</strong></div></article>
+<article class="hr-card"><div class="hr-stars" aria-label="5 out of 5 stars">★★★★★<span class="hr-empty"></span></div><p>“The service was fast and my car shined much more than it does from a regular car wash.”</p><div class="hr-person"><span aria-hidden="true">BV</span><strong>Brandon V.</strong></div></article>
+<article class="hr-card"><div class="hr-stars" aria-label="5 out of 5 stars">★★★★★<span class="hr-empty"></span></div><p>“Super job!!! We just had rain and even after the rain the car was still shiny”</p><div class="hr-person"><span aria-hidden="true">JA</span><strong>Jordan A.</strong></div></article>
+<article class="hr-card"><div class="hr-stars" aria-label="4 out of 5 stars">★★★★<span class="hr-empty">★</span></div><p>“Like they say, they not detailing but it's still a lot better than what you pay for at like go car wash.”</p><div class="hr-person"><span aria-hidden="true">LG</span><strong>Luis G.</strong></div></article>
+<article class="hr-card"><div class="hr-stars" aria-label="5 out of 5 stars">★★★★★<span class="hr-empty"></span></div><p>“I will definitely use them again if I need to get my car cleaned.”</p><div class="hr-person"><span aria-hidden="true">AP</span><strong>Aaliyah P.</strong></div></article></div><div class="hr-nav"><button type="button" aria-label="Previous review" data-dir="-1">‹</button><button type="button" aria-label="Next review" data-dir="1">›</button></div>
+<script>(()=>{const section=document.currentScript.closest('section');const track=section.querySelector('.hr-scroll');section.querySelectorAll('.hr-nav button').forEach(button=>button.addEventListener('click',()=>{const card=track.querySelector('.hr-card');track.scrollBy({left:Number(button.dataset.dir)*(card.getBoundingClientRect().width+12),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}));})();</script>
+</section>
+
         <section class="glass-card booking-bottom" id="booking">
           <span class="section-kicker">Schedule your wash</span>
           <h2>Order Here</h2>
