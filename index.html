@@ -1453,9 +1453,9 @@ function gtag_report_conversion(url) {
       <p>We look forward to seeing you!</p>
       <div class="confirmation-message" id="confirmationMessage"></div>
       <div class="confirmation-actions">
-        <button type="button" class="button" onclick="window.location.href='https://square.link/u/BOYzx6qS';">
+        <a class="button" href="https://square.link/u/BOYzx6qS" target="_blank" rel="noopener noreferrer">
           Pay Now
-        </button>
+        </a>
         <button type="button" class="secondary-button" id="printConfirmation">Print</button>
         <button type="button" class="secondary-button" id="downloadConfirmation">Download</button>
         <button type="button" class="secondary-button" id="doneConfirmation">Done</button>
@@ -1543,6 +1543,9 @@ function gtag_report_conversion(url) {
       'Cargo Area ($4.25)': 4.25
     };
 
+    const SQUARE_PAYMENT_URL = 'https://square.link/u/BOYzx6qS';
+    let paymentPopup = null;
+    let paymentBookingId = null;
     let formSubmitted = false;
     let pendingBookingDetails = null;
     let latestConfirmationText = '';
@@ -2510,11 +2513,24 @@ function gtag_report_conversion(url) {
         return;
       }
 
+      if (formSubmitted || paymentBookingId) return;
+      // Reserve the payment window during the user gesture to avoid popup blockers.
+      paymentPopup = window.open('about:blank', '_blank', 'popup,width=540,height=760');
+      if (paymentPopup) {
+        try {
+          paymentPopup.opener = null;
+          paymentPopup.document.title = 'Sigma Wash — Payment';
+          paymentPopup.document.body.textContent = 'Confirming your booking… Your secure Square payment page will open here. Advance payment is optional.';
+        } catch (_) {}
+      }
+      paymentBookingId = 'pending';
+
       await applyDiscountCode();
 
       const pricing = syncPriceFields();
       const confirmationNumber = generateConfirmationNumber();
       confirmationNumberInput.value = confirmationNumber;
+      paymentBookingId = confirmationNumber;
 
       pendingBookingDetails = {
         confirmationNumber,
@@ -2540,6 +2556,13 @@ function gtag_report_conversion(url) {
       
       gtag_report_conversion();
       
+      const submittedPaymentBookingId = confirmationNumber;
+      setTimeout(() => {
+        if (paymentBookingId !== submittedPaymentBookingId) return;
+        if (paymentPopup && !paymentPopup.closed) paymentPopup.close();
+        paymentPopup = null;
+        paymentBookingId = null;
+      }, 45000);
       HTMLFormElement.prototype.submit.call(form);
     });
 
@@ -2551,6 +2574,17 @@ function gtag_report_conversion(url) {
       if (event.origin !== 'https://sigmawash-booking.quantitativemidwest.workers.dev') return;
       if (event.source !== hiddenSubmitFrame.contentWindow) return;
       const message = event.data;
+      // Only send the reserved window to Square after the Worker confirms a saved booking.
+      if (message && typeof message === 'object' &&
+          message.type === 'sigmawash:booking-saved' &&
+          message.success === true && paymentBookingId &&
+          message.confirmationNumber === paymentBookingId) {
+        if (paymentPopup && !paymentPopup.closed) {
+          try { paymentPopup.location.replace(SQUARE_PAYMENT_URL); } catch (_) {}
+        }
+        paymentPopup = null;
+        paymentBookingId = null;
+      }
       if (!message || typeof message !== 'object' ||
           message.type !== 'sigmawash:booking-saved' ||
           message.success !== true || !formSubmitted || !pendingBookingDetails) return;
