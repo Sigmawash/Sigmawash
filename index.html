@@ -1091,7 +1091,8 @@ function gtag_report_conversion(url) {
       <div class="page">
         <section class="hero hero-cinematic">
           <div class="hero-copy">
-            <h1>Where quality meets affordability</h1>
+            <h1>A quality car wash. Right at your doorstep.</h1>
+            <p>Professional mobile car washing throughout the greater Kansas City area, starting at <span id="heroStartingPrice">$28</span>.</p>
             
             <div class="hero-links">
               <a href="#booking">Order Online Now</a>
@@ -1721,6 +1722,7 @@ function gtag_report_conversion(url) {
       const factor = activeDiscount ? (1 - activeDiscount.percentage / 100) : 1;
 
       const exteriorPrice = roundCurrency(SERVICE_PRICES['Exterior Only'] * factor);
+      document.getElementById('heroStartingPrice').textContent = formatCurrency(exteriorPrice);
       const interiorPrice = roundCurrency(SERVICE_PRICES['Interior Only'] * factor);
       const totalPrice = roundCurrency(SERVICE_PRICES['Exterior / Interior'] * factor);
 
