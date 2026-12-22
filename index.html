@@ -1013,6 +1013,11 @@ function gtag_report_conversion(url) {
       .hero-cinematic h1 { font-size: clamp(1.8rem, 5vw, 3rem); }
     }
   </style>
+<style>
+.holiday-banner{background:#103552;color:#fff;text-align:center;padding:14px 16px;font-size:14px;line-height:1.5;border-bottom:1px solid #c9b580}
+.holiday-banner strong{color:#f5dca7}.holiday-banner a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.holiday-original{font-size:.65em;color:#687583;font-weight:500;margin-right:8px}
+</style>
 </head>
   
 <body>
@@ -1082,6 +1087,7 @@ function gtag_report_conversion(url) {
         </div>
       </header>
 
+      <div class="holiday-banner" id="holidayBanner" hidden>✧ Happy Holidays from Sigma Wash · <strong>15% off all wash packages</strong> · <a href="#booking">Book now</a></div>
       <div class="page">
         <section class="hero hero-cinematic">
           <div class="hero-copy">
@@ -1544,7 +1550,13 @@ function gtag_report_conversion(url) {
     let discountCodes = [];
     let discountCodesLoaded = false;
     let discountCodesPromise = null;
-    let activeDiscount = null;
+    const holidayDiscount = () => {
+      const now = Date.now();
+      return now >= Date.parse('2026-12-22T00:00:00-06:00') && now < Date.parse('2027-01-02T00:00:00-06:00')
+        ? { code: 'HOLIDAY15', percentage: 15 } : null;
+    };
+    let activeDiscount = holidayDiscount();
+    document.getElementById('holidayBanner').hidden = !activeDiscount;
     let discountCodeRequestCounter = 0;
 
     const vehicleMakes = [
@@ -1691,7 +1703,7 @@ function gtag_report_conversion(url) {
 
     function syncPriceFields() {
       const pricing = calculatePricing(getSelectedServiceType());
-      enteredDiscountCodeInput.value = discountCodeInput.value.trim();
+      enteredDiscountCodeInput.value = holidayDiscount() ? 'HOLIDAY15' : discountCodeInput.value.trim();
       discountCodeHidden.value = activeDiscount ? activeDiscount.code : '';
       discountPercentageInput.value = activeDiscount ? formatDiscountPercentage(activeDiscount.percentage) : '';
       originalPriceInput.value = pricing.originalTotal ? pricing.originalTotal.toFixed(2) : '';
@@ -1711,13 +1723,13 @@ function gtag_report_conversion(url) {
       const interiorPrice = roundCurrency(SERVICE_PRICES['Interior Only'] * factor);
       const totalPrice = roundCurrency(SERVICE_PRICES['Exterior / Interior'] * factor);
 
-      serviceCardExteriorPrice.textContent = formatCurrency(exteriorPrice);
-      serviceCardInteriorPrice.textContent = formatCurrency(interiorPrice);
-      serviceCardTotalPrice.textContent = formatCurrency(totalPrice);
+      serviceCardExteriorPrice.innerHTML = holidayDiscount() ? '<del class="holiday-original">$28.00</del>' + formatCurrency(exteriorPrice) : formatCurrency(exteriorPrice);
+      serviceCardInteriorPrice.innerHTML = holidayDiscount() ? '<del class="holiday-original">$42.00</del>' + formatCurrency(interiorPrice) : formatCurrency(interiorPrice);
+      serviceCardTotalPrice.innerHTML = holidayDiscount() ? '<del class="holiday-original">$70.00</del>' + formatCurrency(totalPrice) : formatCurrency(totalPrice);
 
-      radioExteriorPrice.textContent = formatCurrency(exteriorPrice);
-      radioInteriorPrice.textContent = formatCurrency(interiorPrice);
-      radioTotalPrice.textContent = formatCurrency(totalPrice);
+      radioExteriorPrice.innerHTML = holidayDiscount() ? '<del class="holiday-original">$28.00</del>' + formatCurrency(exteriorPrice) : formatCurrency(exteriorPrice);
+      radioInteriorPrice.innerHTML = holidayDiscount() ? '<del class="holiday-original">$42.00</del>' + formatCurrency(interiorPrice) : formatCurrency(interiorPrice);
+      radioTotalPrice.innerHTML = holidayDiscount() ? '<del class="holiday-original">$70.00</del>' + formatCurrency(totalPrice) : formatCurrency(totalPrice);
     }
 
     function updatePriceSummary() {
@@ -1820,11 +1832,18 @@ function gtag_report_conversion(url) {
     async function applyDiscountCode(options = {}) {
       const { notifyInvalid = true, silentIfEmpty = true } = options;
       const enteredCode = discountCodeInput.value.trim();
+      if (holidayDiscount()) {
+        activeDiscount = holidayDiscount();
+        setDiscountMessage('Holiday offer automatically applied: 15% off wash packages.', '#248a3d');
+        updateDisplayedServicePrices();
+        updatePriceSummary();
+        return { isValid: true, match: activeDiscount };
+      }
 
       enteredDiscountCodeInput.value = enteredCode;
 
       if (!enteredCode) {
-        activeDiscount = null;
+        activeDiscount = holidayDiscount();
         discountCodeHidden.value = '';
         discountPercentageInput.value = '';
         if (!silentIfEmpty) {
@@ -1842,7 +1861,7 @@ function gtag_report_conversion(url) {
           await loadDiscountCodes();
         }
       } catch (error) {
-        activeDiscount = null;
+        activeDiscount = holidayDiscount();
         discountCodeHidden.value = '';
         discountPercentageInput.value = '';
         setDiscountMessage('Unable to verify the discount code right now. Prices are unchanged. Please make sure the Apps Script web app is redeployed.', '#d70015');
@@ -1870,7 +1889,7 @@ function gtag_report_conversion(url) {
         return { isValid: true, match };
       }
 
-      activeDiscount = null;
+      activeDiscount = holidayDiscount();
       discountCodeHidden.value = '';
       discountPercentageInput.value = '';
       if (notifyInvalid) {
@@ -2418,7 +2437,7 @@ function gtag_report_conversion(url) {
       enteredDiscountCodeInput.value = enteredCode;
 
       if (!enteredCode || !activeDiscount || normalizeDiscountCode(activeDiscount.code) !== normalizeDiscountCode(enteredCode)) {
-        activeDiscount = null;
+        activeDiscount = holidayDiscount();
         discountCodeHidden.value = '';
         discountPercentageInput.value = '';
         discountMessage.textContent = '';
@@ -2446,9 +2465,7 @@ function gtag_report_conversion(url) {
     updateFullAddress();
     updateDisplayedServicePrices();
     updatePriceSummary();
-    loadDiscountCodes().catch(() => {
-      discountMessage.textContent = '';
-    });
+    if (holidayDiscount()) { applyDiscountCode(); discountCodeInput.disabled = true; applyDiscountButton.disabled = true; } else { loadDiscountCodes().catch(() => { discountMessage.textContent = ''; }); }
 
     // Remove previously stored optional booking details; use native browser autofill only.
     try { localStorage.removeItem('sigmawash.bookingDetails.v1'); } catch (_) {}
@@ -2571,8 +2588,8 @@ function gtag_report_conversion(url) {
       buildTimeOptions();
       submitButton.disabled = true;
       formSubmitted = false;
-      activeDiscount = null;
-      discountMessage.textContent = '';
+      activeDiscount = holidayDiscount();
+      discountMessage.textContent = holidayDiscount() ? 'Holiday offer automatically applied: 15% off wash packages.' : '';
       enteredDiscountCodeInput.value = '';
       discountCodeHidden.value = '';
       discountPercentageInput.value = '';
