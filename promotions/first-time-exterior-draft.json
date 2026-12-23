@@ -1,0 +1,13 @@
+{
+  "promotionId": "first-time-exterior-5",
+  "status": "draft",
+  "enabled": false,
+  "service": "Exterior Fresh",
+  "standardPrice": 28,
+  "promotionalPrice": 5,
+  "currency": "USD",
+  "eligibility": "First-time customers only",
+  "publishToWebsite": false,
+  "publishToSearchMetadata": false,
+  "applyToBooking": false
+}
