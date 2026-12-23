@@ -1175,8 +1175,8 @@ function gtag_report_conversion(url) {
             <div class="mini-card">
               <h3>Exterior Fresh</h3>
               <p class="service-description">A spotless exterior with a lasting shine.</p><ul class="service-features"><li>Gentle hand wash</li><li>Power drying</li><li>Tire shine &amp; trim cleaning</li></ul><span class="package-price" id="serviceCardExteriorPrice">$28</span>
-              <p id="firstWashOffer" style="margin:8px 0;color:var(--text);font-size:.92rem;line-height:1.45"><strong style="color:#248a3d">$5 exterior wash</strong> for first-time customers. <a href="/contact/">Contact us to claim this offer.</a></p>
-              <script>window.setTimeout(function(){var offer=document.getElementById("firstWashOffer");if(offer)offer.hidden=true;},1000);</script><a class="package-link" href="#booking" data-service="Exterior Only">Order this service</a><a class="package-link" href="/exterior-car-wash/">About our exterior hand wash</a>
+              <p id="firstWashOffer" hidden style="display:none;margin:8px 0;color:var(--text);font-size:.92rem;line-height:1.45"><strong style="color:#248a3d">$5 exterior wash</strong> for first-time customers. <a href="/contact/">Contact us to claim this offer.</a></p>
+              <script>(function(){var offer=document.getElementById("firstWashOffer");if(!offer)return;try{if(localStorage.getItem("sigmawash.firstWashOfferSeen.v1"))return;localStorage.setItem("sigmawash.firstWashOfferSeen.v1","1");}catch(e){try{if(sessionStorage.getItem("sigmawash.firstWashOfferSeen.v1"))return;sessionStorage.setItem("sigmawash.firstWashOfferSeen.v1","1");}catch(e){return;}}offer.hidden=false;offer.style.removeProperty("display");window.setTimeout(function(){offer.hidden=true;offer.style.setProperty("display","none","important");},1000);})();</script><a class="package-link" href="#booking" data-service="Exterior Only">Order this service</a><a class="package-link" href="/exterior-car-wash/">About our exterior hand wash</a>
             </div>
             
             <div class="mini-card">
