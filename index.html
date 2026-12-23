@@ -1025,6 +1025,8 @@ function gtag_report_conversion(url) {
 .holiday-banner{background:#103552;color:#fff;text-align:center;padding:14px 16px;font-size:14px;line-height:1.5;border-bottom:1px solid #c9b580}
 .holiday-banner strong{color:#f5dca7}.holiday-banner a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .holiday-original{font-size:.65em;color:#687583;font-weight:500;margin-right:8px}
+.radio-card .radio-price .holiday-price-note{display:block;text-align:right;font-size:.66rem;font-weight:600;color:#26734d;line-height:1.15;margin:2px 0 0;white-space:nowrap}
+.radio-card:has(.holiday-price-note) > span{padding-top:52px}
 </style>
 <style>
 #services .service-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -1785,9 +1787,9 @@ function gtag_report_conversion(url) {
       serviceCardInteriorPrice.innerHTML = holidayDiscount() ? '<del class="holiday-original">$42.00</del>' + formatCurrency(interiorPrice) : formatCurrency(interiorPrice);
       serviceCardTotalPrice.innerHTML = holidayDiscount() ? '<del class="holiday-original">$70.00</del>' + formatCurrency(totalPrice) : formatCurrency(totalPrice);
 
-      radioExteriorPrice.innerHTML = holidayDiscount() ? '<del class="holiday-original">$28.00</del>' + formatCurrency(exteriorPrice) : formatCurrency(exteriorPrice);
-      radioInteriorPrice.innerHTML = holidayDiscount() ? '<del class="holiday-original">$42.00</del>' + formatCurrency(interiorPrice) : formatCurrency(interiorPrice);
-      radioTotalPrice.innerHTML = holidayDiscount() ? '<del class="holiday-original">$70.00</del>' + formatCurrency(totalPrice) : formatCurrency(totalPrice);
+      radioExteriorPrice.innerHTML = holidayDiscount() ? '<del class="holiday-original">$28.00</del>' + formatCurrency(exteriorPrice) + '<small class="holiday-price-note">🎄 Holiday special ❄</small>' : formatCurrency(exteriorPrice);
+      radioInteriorPrice.innerHTML = holidayDiscount() ? '<del class="holiday-original">$42.00</del>' + formatCurrency(interiorPrice) + '<small class="holiday-price-note">🎄 Holiday special ❄</small>' : formatCurrency(interiorPrice);
+      radioTotalPrice.innerHTML = holidayDiscount() ? '<del class="holiday-original">$70.00</del>' + formatCurrency(totalPrice) + '<small class="holiday-price-note">🎄 Holiday special ❄</small>' : formatCurrency(totalPrice);
     }
 
     function updatePriceSummary() {
