@@ -32,6 +32,11 @@ function gtag_report_conversion(url) {
   <title>Mobile Car Wash in Kansas City | Sigma Wash</title>
 <meta name="description" content="Professional mobile car washing at your doorstep throughout the greater Kansas City area. Exterior and interior cleaning starting at $28. Order online.">
 <link rel="canonical" href="https://www.sigmawash.us/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mobile Car Wash in Kansas City | Sigma Wash">
+<meta property="og:description" content="Mobile exterior and interior car cleaning at your doorstep. Pay after your wash.">
+<meta property="og:url" content="https://www.sigmawash.us/">
+<meta property="og:image" content="https://www.sigmawash.us/transparent-logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.sigmawash.us/#website","url":"https://www.sigmawash.us/","name":"Sigma Wash"},{"@type":"AutoWash","@id":"https://www.sigmawash.us/#business","name":"Sigma Wash","url":"https://www.sigmawash.us/","telephone":"+1-913-357-7522","logo":"https://www.sigmawash.us/transparent-logo.png","description":"Mobile hand car washing and interior cleaning at your location in the greater Kansas City area.","areaServed":"Greater Kansas City area","sameAs":["https://maps.app.goo.gl/CkfN7rGN16LzkyF2A?g_st=ic"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Mobile car wash services","itemListElement":[{"@type":"Offer","url":"https://www.sigmawash.us/#services","itemOffered":{"@type":"Service","name":"Exterior Fresh","serviceType":"Exterior hand car wash","provider":{"@id":"https://www.sigmawash.us/#business"}}},{"@type":"Offer","url":"https://www.sigmawash.us/#services","itemOffered":{"@type":"Service","name":"Interior Fresh","serviceType":"Interior car cleaning","provider":{"@id":"https://www.sigmawash.us/#business"}}},{"@type":"Offer","url":"https://www.sigmawash.us/#services","itemOffered":{"@type":"Service","name":"Sigma Combo","serviceType":"Exterior and interior car wash","provider":{"@id":"https://www.sigmawash.us/#business"}}}]}}]}</script>
   <link rel="preload" as="image" href="/meet-the-team/IMG_2539-preview.webp" fetchpriority="high">
   <link rel="preload" as="image" href="/meet-the-team/IMG_2541-preview.webp" fetchpriority="high">
@@ -1163,17 +1168,17 @@ function gtag_report_conversion(url) {
             
             <div class="mini-card">
               <h3>Exterior Fresh</h3>
-              <p class="service-description">A spotless exterior with a lasting shine.</p><ul class="service-features"><li>Gentle hand wash</li><li>Power drying</li><li>Tire shine &amp; trim cleaning</li></ul><span class="package-price" id="serviceCardExteriorPrice">$28</span><a class="package-link" href="#booking" data-service="Exterior Only">Order this service</a>
+              <p class="service-description">A spotless exterior with a lasting shine.</p><ul class="service-features"><li>Gentle hand wash</li><li>Power drying</li><li>Tire shine &amp; trim cleaning</li></ul><span class="package-price" id="serviceCardExteriorPrice">$28</span><a class="package-link" href="#booking" data-service="Exterior Only">Order this service</a><a class="package-link" href="/exterior-car-wash/">About our exterior hand wash</a>
             </div>
             
             <div class="mini-card">
               <h3>Interior Fresh</h3>
-              <p class="service-description">A clean, fresh cabin from top to bottom.</p><ul class="service-features"><li>Thorough vacuuming</li><li>Dashboard &amp; console cleaning</li><li>Streak-free interior glass</li></ul><span class="package-price" id="serviceCardInteriorPrice">$42</span><a class="package-link" href="#booking" data-service="Interior Only">Order this service</a>
+              <p class="service-description">A clean, fresh cabin from top to bottom.</p><ul class="service-features"><li>Thorough vacuuming</li><li>Dashboard &amp; console cleaning</li><li>Streak-free interior glass</li></ul><span class="package-price" id="serviceCardInteriorPrice">$42</span><a class="package-link" href="#booking" data-service="Interior Only">Order this service</a><a class="package-link" href="/interior-car-cleaning/">About our interior car cleaning</a>
            </div>
             
             <div class="mini-card">
               <h3>Sigma Combo</h3>
-              <p class="service-description">Complete care, inside and out.</p><ul class="service-features"><li>Everything in Exterior Fresh</li><li>Everything in Interior Fresh</li></ul><span class="package-price" id="serviceCardTotalPrice">$70</span><a class="package-link" href="#booking" data-service="Exterior / Interior">Order this service</a>
+              <p class="service-description">Complete care, inside and out.</p><ul class="service-features"><li>Everything in Exterior Fresh</li><li>Everything in Interior Fresh</li></ul><span class="package-price" id="serviceCardTotalPrice">$70</span><a class="package-link" href="#booking" data-service="Exterior / Interior">Order this service</a><a class="package-link" href="/full-car-wash/">About our complete car wash</a>
             </div>
 
             <!--
@@ -2697,5 +2702,6 @@ function gtag_report_conversion(url) {
     });
   </script>
 <script>document.querySelectorAll(".package-link[data-service]").forEach(function(link){link.addEventListener("click",function(){var radio=Array.from(document.querySelectorAll("input[name=serviceType]")).find(function(input){return input.value===link.dataset.service;});if(radio){radio.checked=true;radio.dispatchEvent(new Event("change",{bubbles:true}));}});});</script>
+<script>(()=>{const keys={exterior:"Exterior Only",interior:"Interior Only",combo:"Exterior / Interior"};const key=new URLSearchParams(location.search).get("service");if(!Object.prototype.hasOwnProperty.call(keys,key))return;const input=Array.from(document.querySelectorAll("input[name=serviceType]")).find(r=>r.value===keys[key]);if(input){input.checked=true;input.dispatchEvent(new Event("change",{bubbles:true}));}})();</script>
 </body>
 </html>
