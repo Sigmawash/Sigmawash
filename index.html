@@ -1607,6 +1607,11 @@ function gtag_report_conversion(url) {
 
     const SQUARE_PAYMENT_URL = 'https://square.link/u/BOYzx6qS';
     let formSubmitted = false;
+    const BOOKING_API = 'https://sigmawash-booking.quantitativemidwest.workers.dev';
+    let availabilityDate = '';
+    let bookedTimes = new Set();
+    let availabilityLoaded = false;
+    let availabilityRequest = 0;
     let bookingInProgress = false;
     let pendingBookingDetails = null;
     let latestConfirmationText = '';
@@ -2026,11 +2031,17 @@ function gtag_report_conversion(url) {
       return isValid;
     }
 
+    // Appointment times are always Kansas City local time.
+    function kansasDateParts(date) {
+      return Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(date).map(p=>[p.type,p.value]));
+    }
     function getLocalDateValue(date) {
-      const year = date.getFullYear();
-      const month = String(date.getMonth() + 1).padStart(2, '0');
-      const day = String(date.getDate()).padStart(2, '0');
-      return `${year}-${month}-${day}`;
+      const p=kansasDateParts(date);
+      return p.year+'-'+p.month+'-'+p.day;
+    }
+    function shiftCalendarDate(date,days) {
+      const d=new Date(date+'T12:00:00Z'); d.setUTCDate(d.getUTCDate()+days);
+      return d.toISOString().slice(0,10);
     }
 
     function setMinimumAppointmentDate() {
@@ -2063,17 +2074,9 @@ function gtag_report_conversion(url) {
     }
 
     function getMinimumAllowedMinutesForDate(selectedDate) {
-      const todayValue = getLocalDateValue(new Date());
-
-      if (selectedDate !== todayValue) {
-        return null;
-      }
-
-      const now = new Date();
-      const oneHourFromNow = new Date(now.getTime() + 60 * 60 * 1000);
-      const oneHourFromNowMinutes = oneHourFromNow.getHours() * 60 + oneHourFromNow.getMinutes();
-
-      return Math.ceil((oneHourFromNowMinutes + (oneHourFromNow.getSeconds() || oneHourFromNow.getMilliseconds() ? 1 : 0)) / 30) * 30;
+      if(selectedDate!==getLocalDateValue(new Date()))return null;
+      const p=kansasDateParts(new Date());
+      return Math.ceil((Number(p.hour)*60+Number(p.minute)+Number(p.second)/60+60)/30)*30;
     }
 
     // Reserve capacity using a stable, date-based schedule of offered appointments.
@@ -2083,14 +2086,12 @@ function gtag_report_conversion(url) {
       let seed = 2166136261;
       for (const ch of date) seed = Math.imul(seed ^ ch.charCodeAt(0), 16777619) >>> 0;
       // Remove all artificial capacity holds at 30 calendar days or more.
-      const openCutoff = new Date();
-      openCutoff.setDate(openCutoff.getDate() + 30);
-      if (date >= getLocalDateValue(openCutoff)) return true;
+      const openCutoff = shiftCalendarDate(getLocalDateValue(new Date()),30);
+      if (date >= openCutoff) return true;
 
       // Dates at least 14 calendar days away have only four capacity holds.
-      const cutoff = new Date();
-      cutoff.setDate(cutoff.getDate() + 14);
-      if (date >= getLocalDateValue(cutoff)) {
+      const cutoff = shiftCalendarDate(getLocalDateValue(new Date()),14);
+      if (date >= cutoff) {
         const blocked = new Set();
         let state = seed;
         while (blocked.size < 4) {
@@ -2124,7 +2125,7 @@ function gtag_report_conversion(url) {
         return false;
       }
 
-      if (!isOfferedSlot(appointmentDate.value, selectedMinutes)) {
+      if (!availabilityLoaded || availabilityDate!==appointmentDate.value || bookedTimes.has(value) || !isOfferedSlot(appointmentDate.value, selectedMinutes)) {
         appointmentTime.setCustomValidity('This time is not available. Please select another time.');
         return false;
       }
@@ -2335,7 +2336,7 @@ function gtag_report_conversion(url) {
         const time = document.createElement('strong');
         time.textContent = label;
         const status = document.createElement('span');
-        status.textContent = option.disabled ? 'Booked' : selected ? 'Selected' : 'Available';
+        status.textContent = option.disabled ? (option.textContent.includes(' — Booked') ? 'Booked' : 'Unavailable') : selected ? 'Selected' : 'Available';
         button.append(time, status);
         button.addEventListener('click', () => {
           appointmentTime.value = option.value;
@@ -2359,55 +2360,49 @@ function gtag_report_conversion(url) {
       target.focus();
     });
 
-   function buildTimeOptions() {
-    setMinimumAppointmentDate();
-
-    const options = ['<option value="">Select a time</option>'];
-
-    if (!appointmentDate.value || !validateDate()) {
-      appointmentTime.innerHTML = options.join('');
-      renderTimeCards();
-      return;
-    }
-
-    const startMinutes = 8 * 60;   // 8:00 AM
-    const endMinutes = 20 * 60;    // 8:00 PM
-    const minimumAllowedMinutes = getMinimumAllowedMinutesForDate(appointmentDate.value);
-
-    for (let totalMinutes = startMinutes; totalMinutes <= endMinutes; totalMinutes += 30) {
-      if (minimumAllowedMinutes !== null && totalMinutes < minimumAllowedMinutes) {
-        continue;
+    async function buildTimeOptions() {
+      setMinimumAppointmentDate();
+      const date=appointmentDate.value;
+      const requestId=++availabilityRequest;
+      if(!date||!validateDate()){
+        availabilityLoaded=false;availabilityDate='';bookedTimes=new Set();
+        appointmentTime.innerHTML='<option value="">Select a time</option>';renderTimeCards();return;
       }
-
-      const hour = Math.floor(totalMinutes / 60);
-      const minute = totalMinutes % 60;
-
-      const hourValue = String(hour).padStart(2, '0');
-      const minuteValue = String(minute).padStart(2, '0');
-      const value = `${hourValue}:${minuteValue}`;
-
-      const date = new Date();
-      date.setHours(hour, minute, 0, 0);
-
-      const label = date.toLocaleTimeString([], {
-        hour: 'numeric',
-        minute: '2-digit'
-      });
-
-      const offered = isOfferedSlot(appointmentDate.value, totalMinutes);
-      options.push(offered ? `<option value="${value}">${label}</option>` : `<option value="${value}" disabled>${label} — Not available</option>`);
+      const isNewDate=availabilityDate!==date||!availabilityLoaded;
+      if(isNewDate){
+        availabilityLoaded=false;availabilityDate=date;bookedTimes=new Set();
+        appointmentTime.innerHTML='<option value="">Checking available times…</option>';
+        const grid=document.getElementById('timeSlotGrid');
+        grid.textContent='Checking available times…';
+      }
+      try{
+        const response=await fetch(BOOKING_API+'/availability?date='+encodeURIComponent(date),{cache:'no-store'});
+        const payload=await response.json();
+        if(!response.ok||payload.ok!==true||payload.date!==date||!Array.isArray(payload.booked))throw Error('Availability check failed');
+        if(requestId!==availabilityRequest||appointmentDate.value!==date)return;
+        availabilityLoaded=true;availabilityDate=date;bookedTimes=new Set(payload.booked);
+      }catch(error){
+        if(requestId!==availabilityRequest||appointmentDate.value!==date)return;
+        availabilityLoaded=false;appointmentTime.innerHTML='<option value="">Select a time</option>';
+        validateTime();document.getElementById('timeSlotGrid').textContent='Unable to load availability. Select the date again or contact Sigma Wash.';return;
+      }
+      const previousTime=appointmentTime.value;
+      const options=['<option value="">Select a time</option>'];
+      const min=getMinimumAllowedMinutesForDate(date);
+      for(let minutes=480;minutes<=1200;minutes+=30){
+        if(min!==null&&minutes<min)continue;
+        const hour=Math.floor(minutes/60),minute=minutes%60;
+        const value=String(hour).padStart(2,'0')+':'+String(minute).padStart(2,'0');
+        const label=(hour%12||12)+':'+String(minute).padStart(2,'0')+(hour>=12?' PM':' AM');
+        const booked=bookedTimes.has(value),offered=isOfferedSlot(date,minutes);
+        options.push(booked?'<option value="'+value+'" disabled>'+label+' — Booked</option>':offered?'<option value="'+value+'">'+label+'</option>':'<option value="'+value+'" disabled>'+label+' — Not available</option>');
+      }
+      appointmentTime.innerHTML=options.join('');
+      if(Array.from(appointmentTime.options).some(o=>o.value===previousTime&&!o.disabled))appointmentTime.value=previousTime;
+      validateTime();renderTimeCards();
     }
-
-    if (!options.slice(1).some(option => !option.includes(' disabled'))) {
-      options.push('<option value="" disabled>No available times — choose another date</option>');
-    }
-
-    const previousTime = appointmentTime.value;
-    appointmentTime.innerHTML = options.join('');
-    if (Array.from(appointmentTime.options).some(o => o.value === previousTime && !o.disabled)) appointmentTime.value = previousTime;
-    validateTime();
-    renderTimeCards();
-  }
+    window.addEventListener('focus',()=>{if(appointmentDate.value&&!bookingInProgress)buildTimeOptions();});
+    setInterval(()=>{if(appointmentDate.value&&!document.hidden&&!bookingInProgress)buildTimeOptions();},30000);
 
     menuToggle.addEventListener('click', () => {
       if (sidebar.classList.contains('open')) {
@@ -2627,55 +2622,32 @@ function gtag_report_conversion(url) {
       statusMessage.textContent = 'Submitting...';
       statusMessage.style.color = '#0071e3';
       
-      // Submit the complete booking to the existing notification backend first.
-      // Optional payment and analytics must never prevent this request.
+      // Reserve first, then save through the existing Google Apps Script via Worker.
       try {
-        HTMLFormElement.prototype.submit.call(form);
-      } catch (error) {
-        formSubmitted = false;
-        bookingInProgress = false;
-        pendingBookingDetails = null;
-        updateSubmitState();
-        statusMessage.textContent = 'Unable to submit your booking. Please try again.';
-        statusMessage.style.color = '#d70015';
-        return;
+        const response=await fetch(BOOKING_API+'/book',{method:'POST',body:new FormData(form),cache:'no-store'});
+        const result=await response.json();
+        if(!response.ok||result.ok!==true||result.confirmationNumber!==confirmationNumber){
+          formSubmitted=false;bookingInProgress=false;pendingBookingDetails=null;
+          statusMessage.textContent=result.message||'Unable to verify the booking. Please contact Sigma Wash with reference '+confirmationNumber+'.';
+          statusMessage.style.color='#d70015';updateSubmitState();buildTimeOptions();
+          return;
+        }
+      } catch(error) {
+        formSubmitted=false;bookingInProgress=false;pendingBookingDetails=null;updateSubmitState();
+        statusMessage.textContent='Unable to verify your booking. Please contact Sigma Wash with reference '+confirmationNumber+' before trying again.';
+        statusMessage.style.color='#d70015';buildTimeOptions();return;
       }
-      try { gtag_report_conversion(); } catch (_) {}
-      // Payment remains available from the confirmation dialog after the booking request completes.
+      try{gtag_report_conversion();}catch(_){}
+      try{
+        const amount=Number(String(pendingBookingDetails.discountedPrice||'').replace(/[^0-9.]/g,''));
+        window.dataLayer=window.dataLayer||[];
+        window.dataLayer.push({event:'sigma_booking_complete',transaction_id:confirmationNumber,booking_id:confirmationNumber,service_type:pendingBookingDetails.serviceType,value:Number.isFinite(amount)?amount:0,currency:'USD'});
+      }catch(_){}
+      finishBooking();
     });
 
-    // Track only bookings explicitly confirmed by the booking Worker.
-    // Required Worker message after a successful save:
-    // { type: 'sigmawash:booking-saved', success: true, confirmationNumber: bookingId }
-    const trackedBookingIds = new Set();
-    window.addEventListener('message', function (event) {
-      if (event.origin !== 'https://sigmawash-booking.quantitativemidwest.workers.dev') return;
-      if (event.source !== hiddenSubmitFrame.contentWindow) return;
-      const message = event.data;
-      if (!message || typeof message !== 'object' ||
-          message.type !== 'sigmawash:booking-saved' ||
-          message.success !== true || !formSubmitted || !pendingBookingDetails) return;
-
-      const bookingId = pendingBookingDetails.confirmationNumber;
-      if (message.confirmationNumber !== bookingId || trackedBookingIds.has(bookingId)) return;
-      trackedBookingIds.add(bookingId);
-
-      const amount = Number(String(pendingBookingDetails.discountedPrice || '')
-        .replace(/[^0-9.]/g, ''));
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({
-        event: 'sigma_booking_complete',
-        transaction_id: bookingId,
-        booking_id: bookingId,
-        service_type: pendingBookingDetails.serviceType,
-        value: Number.isFinite(amount) ? amount : 0,
-        currency: 'USD'
-      });
-    });
-
-    hiddenSubmitFrame.addEventListener('load', function () {
-      if (!formSubmitted || !pendingBookingDetails) return;
-
+    function finishBooking() {
+      if(!formSubmitted||!pendingBookingDetails)return;
       latestConfirmationNumber = pendingBookingDetails.confirmationNumber;
       latestConfirmationText = buildConfirmationText(pendingBookingDetails);
       confirmationMessage.textContent = latestConfirmationText;
@@ -2706,7 +2678,7 @@ function gtag_report_conversion(url) {
       vehicleMakeSuggestions.innerHTML = '';
       vehicleModelSuggestions.innerHTML = '';
       pendingBookingDetails = null;
-    });
+    }
   </script>
 <script>document.querySelectorAll(".package-link[data-service]").forEach(function(link){link.addEventListener("click",function(){var radio=Array.from(document.querySelectorAll("input[name=serviceType]")).find(function(input){return input.value===link.dataset.service;});if(radio){radio.checked=true;radio.dispatchEvent(new Event("change",{bubbles:true}));}});});</script>
 <script>(()=>{const keys={exterior:"Exterior Only",interior:"Interior Only",combo:"Exterior / Interior"};const key=new URLSearchParams(location.search).get("service");if(!Object.prototype.hasOwnProperty.call(keys,key))return;const input=Array.from(document.querySelectorAll("input[name=serviceType]")).find(r=>r.value===keys[key]);if(input){input.checked=true;input.dispatchEvent(new Event("change",{bubbles:true}));}})();</script>
